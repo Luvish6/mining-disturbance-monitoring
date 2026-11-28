@@ -34,7 +34,7 @@ Mawmluh owner-only NRSC17Jan2024/30Dec2024 native24m context has6400/6400 valid 
 
 Existing Investigation Studio dataset selector preserves original82 and independently exposes19 eligible external sites; one rejected site shown. Before/after,14 layer controls, three weighting presets, both timings and CSV/GeoJSON exports reused. Corrupt/missing external assets fail closed without replacing historical views. UNKNOWN/REVIEW_REQUIRED and zero operational alerts throughout.
 
-Focused Python37passed; frontend16passed; TypeScript/production build passed. Actual loopback browser114 site/mode/preset interactions and19 exports matched server scoring; original82 restored; Brahmani16 matched pairs preserved. Desktop and480px layout checked; responsive table/file-input overflow fixed. No console errors. Private screenshots: `outputs/phase25/qa/known-mine-external-v1/external-desktop.png` and `external-narrow.png`. Blank review fields and frozen plan/config/source identities checked offline. Publication audit required on final staged snapshot.
+Focused Python37passed; frontend16passed; TypeScript/production build passed. Actual loopback browser114 site/mode/preset interactions and19 exports matched server scoring; original82 restored; Brahmani16 matched pairs preserved. Desktop and480px layout checked; responsive table/file-input overflow fixed. No console errors. Private screenshots: `outputs/phase25/qa/known-mine-external-v1/external-desktop.png` and `external-narrow.png`. Blank review fields and frozen plan/config/source identities checked offline. Final staged publication audit passed:610 files/4,567,482 bytes; manual source-rights review remains required.
 
 Reproduce from project root using the existing environment:
 
@@ -43,7 +43,7 @@ python -B -m scripts.external_cohort_acquire acquire
 # Existing complete cache verifies without HTTP; do not regenerate frozen selection.
 npm --prefix frontend run build
 python -B -m scripts.phase8_planet_portal --without-planet --port 5188
-# Open http://127.0.0.1:5188/#studio and select Known-Mine External Cohort.
+# Open http://127.0.0.1:5188/#explorer-studio and select Known-Mine External Cohort.
 ```
 
 Next action: independent blinded historical review and product-rights clarification; no training, label promotion, TEST access or public release authorized.
