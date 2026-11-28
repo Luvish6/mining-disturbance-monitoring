@@ -1,0 +1,78 @@
+{
+  "schema": "mci-original-release-readiness/1",
+  "original_manifest_sha256": "ce8279c4cab99b9295b2cafa31eff298fea24abeee648eaa64982606403a3106",
+  "patches": 82,
+  "publish_now": false,
+  "external_upload_authorized": false,
+  "target_repositories": [
+    "Zenodo",
+    "HuggingFace"
+  ],
+  "items": [
+    {
+      "product": "Processingandscoringsourcecode",
+      "decision": "CONDITIONAL_AUTHOR_LICENSE",
+      "blockers": [
+        "Noproject-wideLICENSEfound;authorsmustselectcompatiblecodelicense",
+        "Preserveattributionandthird-partydependencies"
+      ]
+    },
+    {
+      "product": "S1/S2featuresorRGB/indicesonlysubset",
+      "decision": "CONDITIONAL",
+      "rights": "Copernicuspermitsmodifieddatadistributionwithrequiredattribution",
+      "blockers": [
+        "Incompletelegacyoriginalsceneidentitycertification",
+        "Assemblemanifestandsource-specificnotices;doNOTbundleNGDR/NRSC/Planetassets"
+      ]
+    },
+    {
+      "product": "WorldCover2021,SRTM,CHIRPS,JRC,MODIS,DWcontexts",
+      "decision": "SOURCE_SPECIFIC_REVIEW",
+      "blockers": [
+        "Citesourcesandversions;verifyallproviderterms",
+        "Coarseinformationnotindependent30mmeasurements",
+        "Noall-in-onemixed-licenseblanketgrant"
+      ]
+    },
+    {
+      "product": "V2weakmasksanduncertainty",
+      "decision": "CONDITIONAL_NOT_GROUND_TRUTH",
+      "blockers": [
+        "Documentalgorithmicorigin,futurefollowupandunknownattribution",
+        "Traceeveryinputlicenseandcopyright;notverifiedmininglabels"
+      ]
+    },
+    {
+      "product": "V3.1model_readyNPZwithNGDRgeology/leasefields",
+      "decision": "BLOCKED_AS_BUNDLED",
+      "blockers": [
+        "NGDRproduct-specificredistributionunresolved;isolateeligiblebandsintonewpackagefirst"
+      ]
+    },
+    {
+      "product": "CoREIndiaSATv4geologyandPandelocators",
+      "decision": "BLOCKED_PENDING_PROVIDER",
+      "blockers": [
+        "V4licensing/temporal-correctionlineage",
+        "Pandeoriginallicenseand628crosswalk",
+        "Mappedgeologysourcepermissions"
+      ]
+    },
+    {
+      "product": "NRSC/Planetpixels,reviewpanels,privateannotationdata",
+      "decision": "EXCLUDE",
+      "blockers": [
+        "Exact-productexternalsharingunresolved/restricted",
+        "Revieweridentities/privateformsnotforpublicrelease"
+      ]
+    }
+  ],
+  "source_links": [
+    "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+    "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY",
+    "https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MCD64A1",
+    "https://geodataindia.gov.in/terms_conditions"
+  ],
+  "release_gate": "Manualrightsreview,completeprovenance,permittedsubsetlicense,PIIremoval,integrityandpublicationaudit;noDOIoruploadnow"
+}

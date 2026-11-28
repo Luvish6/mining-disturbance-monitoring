@@ -36,6 +36,14 @@ def studio_files(root):
  files={'studio/snapshot.json':('application/json',json.dumps(payload).encode())}
  for r in m['patches']:
   p=folder/r['folder']/'studio.json';files[f"studio/{r['patch_id']}.json"]=('application/json',p.read_bytes())
+ # External cache is independently gated; a missing/stale cohort never withdraws original views.
+ external_available=False
+ try:
+  from scripts.external_cohort_build import files as external_files
+  extra,external_available=external_files(root);files.update(extra)
+ except (OSError,ValueError,KeyError,TypeError):pass
+ payload['datasets']=[dict(id='development',label='MineChange-India: Original development dataset',available=True),dict(id='external',label='Known-Mine External Cohort',available=external_available)]
+ files['studio/snapshot.json']=('application/json',json.dumps(payload).encode())
  return files
 
 
@@ -119,7 +127,16 @@ def studio_post(root,path,raw,rights=False):
   if not rights:raise ValueError('Confirm private authorized use and no TEST input')
   return inspect_upload(root,raw)
  if path!='/__studio__/export':raise ValueError('Unknown Studio endpoint')
- request=json.loads(raw);pid=request.get('id');folder=Path(root)/OUT;m=json.loads((folder/'manifest.json').read_bytes())
+ request=json.loads(raw);pid=request.get('id')
+ if isinstance(pid,str) and pid.startswith('kmc_'):
+  from scripts.external_cohort_build import files as external_files,ROOT as cohort_root
+  assets,available=external_files(root)
+  key='studio-external/'+pid+'.json'
+  if not available or key not in assets:raise ValueError('External site missing or integrity-invalid')
+  data=json.loads(assets[key][1]);result=exported(data,request)
+  result['geojson']['provenance'].update(dataset='Known-Mine External Cohort',reference_status='PENDING_INDEPENDENT_REFERENCE',selection_manifest_sha256=sha(Path(root)/cohort_root/'plan.json'))
+  return result
+ folder=Path(root)/OUT;m=json.loads((folder/'manifest.json').read_bytes())
  if pid in UPLOADS:data=UPLOADS[pid]
  else:
   r=next((r for r in m['patches'] if r['patch_id']==pid),None)

@@ -1,0 +1,7 @@
+mode,weighting,sites,candidate_cells,candidate_ha,clusters
+pair,equal,19,2180,196.2,173
+pair,physical,19,2621,235.89,201
+pair,adaptive,19,2594,233.46,198
+retrospective,equal,19,1354,121.86,119
+retrospective,physical,19,2103,189.27,165
+retrospective,adaptive,19,2096,188.64,171
