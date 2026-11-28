@@ -305,3 +305,8 @@ Supplemental metadata-only report update: guarded NRSC reference-only600m square
 ## Known-mine external cohort completed
 
 See [cohort report](reports/known-mine-external-cohort.md). Frozen20 label-blind contexts,19 eligible64x64/30m sites;55requests/17,788,994bytes. Private outputs/phase25/datasets/known-mine-external-v1/, final integrity-complete.json verifies all private assets. Original82/config/splits and prior results preserved; TEST sealed. Pair equal/physical/adaptive196.20/235.89/233.46ha, not mining accuracy. Frozen SSL replay only, no fit. Studio dataset selector, matched client/server exports and narrow layout verified. Independent labels0;20 blinded blank review forms, NRSC owner-only rights blocked. Original release readiness remains conditional/blocked; no upload. Next:independent dated two-reviewer evidence and rights clarification. No new phase/training authorization.
+
+
+## Cached external-context evaluation
+
+[Findings/tables](reports/external-context-evaluation/README.md):19sites,5472frozensettings, threshold40-90,7zero-weightablations,2timings/3presets; original spectral prerequisites retained. Private outputs/phase25/experiments/external-context-evaluation-v1/. Agriculture adaptive60:145.53ha/9.942%valid versus mining72.63ha/2.006%; not false-positive rates. Maharashtra53.46ha,88.22%candidateNDVIrecovery,retrospective42.66ha; weakDWcrop competitor and additive persistence permit agriculture-like patterns. No parameters changed, fits, acquisition, TEST access, independent accuracy or alerts. FrozenSSL comparison reused on matched support. Next:blinded independent reference review and separately preregistered TRAIN-only methodology development; do not tune on exposed external cohort.
