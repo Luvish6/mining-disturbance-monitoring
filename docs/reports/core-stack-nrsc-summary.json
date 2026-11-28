@@ -78,5 +78,21 @@
     "planet_loaded": false,
     "default_scoring_changed": false
   },
-  "drainage_completion": "Original200-featurepartialretained;remaining200retrievedwithoutnewgeography;sourceunchanged,400uniqueIDs"
+  "drainage_completion": "Original200-featurepartialretained;remaining200retrievedwithoutnewgeography;sourceunchanged,400uniqueIDs",
+  "nrsc_priority_mining_context": {
+    "Mawmluh": {
+      "radius_m": 300,
+      "valid_cells": 625,
+      "sampled_cells": 625,
+      "valid_signal_percent": 100,
+      "clear_ground_percent": null,
+      "reference_label": null
+    },
+    "Kylleng_Pyndengsohiong": {
+      "status": "OUTSIDE_DELIVERED_RASTER_BOUNDS",
+      "valid_signal_percent": null,
+      "reference_label": null
+    },
+    "external_sites_not_added_to_training": true
+  }
 }
