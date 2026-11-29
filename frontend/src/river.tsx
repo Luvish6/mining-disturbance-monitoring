@@ -108,7 +108,7 @@ function Brahmani({season}: {season: Season}) {
 export function River({pilotView, brahmaniView}: {pilotView: boolean; brahmaniView?: boolean}) {
   const [data, setData] = useState<Data>();
   const [failed, setFailed] = useState(false);
-  const [id, setId] = useState('Lukha-Khaddum-4315');
+  const [id, setId] = useState(()=>{const requested=new URLSearchParams(location.hash.split('?')[1]??'').get('station');return requested&&['Lukha-Khaddum-4315','Lukha-Sunapur-3376','Myntdu-Mihmyntdu-4316','Myntdu-Leshka-3379'].includes(requested)?requested:'Lukha-Khaddum-4315';});
   const [region, setRegion] = useState(brahmaniView?'brahmani':'meghalaya');
   const brahmani = !pilotView && region==='brahmani';
   const [season, setSeason] = useState<Season>('before');

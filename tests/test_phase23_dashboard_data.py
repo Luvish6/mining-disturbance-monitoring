@@ -34,7 +34,8 @@ def test_values_match_frozen_reports():
 
 def test_review_pending_without_results():
     p = build()
-    assert p["review"]["status"] == "PENDING" and p["review"]["total_items"] == 30
+    assert p["review"]["status"] == "DISTURBANCE_REVIEWS_ANALYSED_MINING_VALIDATION_PENDING" and p["review"]["total_items"] == 30
+    assert p["review"]["complete_pairs"]==29 and p["review"]["admitted_labels"]==0
     assert not any(k in json.dumps(p["review"]) for k in ("visible_disturbance", "review_A.csv", "crosswalk"))
 
 

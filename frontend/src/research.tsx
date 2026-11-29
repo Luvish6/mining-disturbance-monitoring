@@ -197,6 +197,7 @@ export function ReachDetail({data}: {data: Research}) {
   const r = I.reaches.find(x => x.station === sel) ?? I.reaches[0];
   const label = (s: string) => s.split('-').slice(0, 2).join(' · ');
   return <Panel title="Reach detail: burden vs observability" badge="Phase 23L">
+    <p className="notice">Historical174-cluster Phase22X/23A cohort. These preserved counts are separate from current weighted82-patch candidates. <a href="#explorer-studio">Open current Investigation Studio exposure</a>.</p>
     <div className="reach-tabs" role="tablist" aria-label="Select reach">{I.reaches.map(x =>
       <button key={x.station} role="tab" aria-selected={x.station === r.station} onClick={() => setSel(x.station)}>{label(x.station)}</button>)}</div>
     <div className="axes">
@@ -214,7 +215,7 @@ export function ReachDetail({data}: {data: Research}) {
     <h3 className="sub">Confounders</h3><p className="legend">{r.confounders}</p>
     <h3 className="sub">Routing uncertainty</h3>
     <p className="legend">{I.routing.method}; {I.routing.clusters_routed}/{I.routing.clusters_total} clusters routed, {I.routing.ambiguous_snaps} ambiguous snap,
-      median path {I.routing.median_path_km} km, {I.routing.test_block_crossings} TEST-block crossings. {I.routing.counts}. Exposure geometry only, not measured runoff.</p>
+      median path to the first snapped reach {I.routing.median_path_km} km, {I.routing.test_block_crossings} TEST-block crossings. {I.routing.counts}. Exposure geometry only, not measured runoff.</p>
     <details><summary>Evidence provenance</summary><div className="table-scroll"><table><thead><tr><th>Input</th><th>File</th><th>SHA-256</th></tr></thead>
       <tbody>{Object.entries(I.sources).map(([k, s]) => <tr key={k}><td>{k}</td><td>{s.file}</td><td><code>{s.sha256.slice(0, 16)}…</code></td></tr>)}</tbody></table></div></details>
   </Panel>;
@@ -260,7 +261,7 @@ export function Evidence() {
       </Panel>
     </div>
     <Panel title="Independent human review" badge={R.status}>
-      <div className="notice">{R.note}<small>{R.reviews_returned} of 2 independent reviews returned · {R.total_items} blinded items · seed {R.seed}</small></div>
+      <div className="notice">{R.note}<small>{R.reviews_returned} of 2 reviewer submissions received · {R.total_items} blinded items · seed {R.seed}</small></div>
       <div className="table-scroll"><table><thead><tr><th>Stratum</th><th>Frame</th><th>Sampled</th></tr></thead>
         <tbody>{Object.entries(R.strata).map(([k, v]) => <tr key={k}><td>{k}</td><td>{v.frame_size.toLocaleString('en-IN')}</td><td>{v.sampled}</td></tr>)}</tbody></table></div>
     </Panel>

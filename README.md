@@ -164,3 +164,24 @@ Pending human-review and field-data dependencies are listed in [docs/reports/fin
 The Phase 23I 30-item reviewer package uses Copernicus Sentinel-2 only (older 30 m chips add Sentinel-1), not PlanetScope. Audit it offline with `python -B -m scripts.audit_review_package` before release. Integrated human reviews record disturbance observations; independent mining attribution and reference admission remain unresolved. They do not establish mining labels.
 
 Downloaded Planet raw scenes, pixel-preserving crops and the loopback Planet viewer are for the licensee's private project use. External reviewers must not access them under this E&R Basic license; they may independently obtain scenes under their own eligible licenses. Do not publish or tunnel the private service. A PNG/JPEG extension alone does not establish Permitted Imagery rights. Any proposed Planet figure or derivative must be non-reconstructable, meet the applicable terms and attribution conditions, and remain **REQUIRES PLANET CONFIRMATION** where those conditions are unresolved. See [the licensing audit](docs/reports/planet-licensing-audit.md).
+
+
+## Final integrated investigation workflow
+
+The completed [final research report](docs/reports/final-investigation/README.md) and [dataset card](docs/reports/final-investigation/dataset-card.md) are the current entry points. Original82 development patches and19eligible/20frozen external contexts remain separate. Agricultural-context confusion is preserved; mining attribution and independent accuracy remain unvalidated. Historical lease overlap is investigation context, never illegality. Meghalaya routing is modelled exposure; supported Brahmani optical changes are a separate case. Zero operational alerts.
+
+From the project root with authorized local caches and the existing environment:
+
+```powershell
+& ..\.venv\Scripts\python.exe -B -m scripts.final_investigation --verify
+& ..\.venv\Scripts\python.exe -B -m scripts.final_research_deliverables --verify
+npm --prefix frontend run build
+& ..\.venv\Scripts\python.exe -B -m scripts.phase8_planet_portal --without-planet --port 5188
+```
+
+Open `http://127.0.0.1:5188/#explorer-studio`. Select a dataset/patch, inspect before/after and layer evidence, then use **Candidate / lease / drainage / river observations** for archived default candidate routes, modelled hydrological distances and station links. The linkage panel stays fixed to archived pair-adaptive60/min4; interactive weights do not silently recompute its analysis. `#rivers-brahmani` provides the separate matched-date NDTI/rainfall comparison. Historical MineMind/benchmark views remain available. Missing/stale private caches are withdrawn; a fresh clone needs authorized cache restoration, not live inference.
+
+Final blinded CSV/KML/GeoJSON forms are local at `outputs/phase25/experiments/final-investigation-v1/completion/blinded-review/`; send only that folder to authorized reviewers, keeping coordinator/prediction outputs separate. No raw Planet/NRSC pixels included. All decisions blank; independent dated evidence and adjudication still required. Do not publish the dataset until source rights/provenance gates pass. No Zenodo/HuggingFace upload performed.
+
+
+A short reproducible walkthrough: select development patch `mci25c2_87_556_r0_c0`, keep archived pair-adaptive60/min4, select its second archived investigation candidate, inspect the Sunapur modelled route and historical lease-coverage warning, then follow the station link to see the insufficient-water gate. Open the separate Brahmani view for supported matched-date NDTI/rainfall observations. Finish with Evidence for current review aggregates and the final report for limitations. This example is read-only inspection, not VAL tuning or verified mining.

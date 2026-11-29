@@ -85,6 +85,13 @@ def build():
                   reviews_returned=len(returned), total_items=i["total"], seed=i["seed"],
                   strata={k: dict(frame_size=v["frame_size"], sampled=v["sampled"]) for k, v in i["strata"].items()},
                   note="No reviewer results are shown until both independent reviews are complete and analysed.")
+    # Completed review aggregates supersede the legacy return-directory count.
+    consensus_path=REPORTS / "human-review-consensus.json"
+    if consensus_path.is_file():
+        consensus=json.loads(consensus_path.read_bytes())
+        if consensus["matched_ids"]!=30 or consensus["admitted_positive_labels"] or consensus["admitted_negative_labels"]:
+            raise ValueError("Unexpected human-review admission state; explicit reference integration required")
+        review.update(source={"file":"docs/reports/human-review-consensus.json","sha256":hashlib.sha256(consensus_path.read_bytes()).hexdigest()},status="DISTURBANCE_REVIEWS_ANALYSED_MINING_VALIDATION_PENDING",reviews_returned=2,complete_pairs=consensus["complete_disturbance_pairs"],kappa=consensus["cohens_kappa"],admitted_labels=0,note="30 matched IDs;29 complete disturbance pairs;10 YES/YES,4 NO/NO,1 UNCERTAIN/UNCERTAIN,14 disagreements,1 missing. Kappa0.2564 measures disturbance-review agreement,not mining accuracy. Reviewer identities remain unconfirmed; independent mining attribution/rights/adjudication pending.")
     integ, pint = load("phase23l-reach-integration.json")
     integration = dict(source=pint, rules=integ["rules"], routing=integ["routing"], reaches=integ["reaches"],
                        sources=integ["sources"], interpretation=integ["interpretation"])

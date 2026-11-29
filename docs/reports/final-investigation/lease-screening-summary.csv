@@ -1,0 +1,9 @@
+dataset,classification,fragments,candidate_area_ha
+development,INSIDE_MAPPED_LEASE,0,0
+development,BOUNDARY_INTERSECTION,3,12.78
+development,OUTSIDE_MAPPED_LEASE,0,0
+development,UNKNOWN_LEASE_COVERAGE,193,224.91
+external,INSIDE_MAPPED_LEASE,0,0
+external,BOUNDARY_INTERSECTION,0,0
+external,OUTSIDE_MAPPED_LEASE,0,0
+external,UNKNOWN_LEASE_COVERAGE,198,233.46

@@ -82,3 +82,21 @@ The publication audit also runs in the pre-commit hook (`.githooks`). It blocks:
 `--summarise` writes one checkpoint per AOI to `outputs/phase24b_india_screening/<id>.json`. A checkpoint is reused only when the tile SHA-256 and the config SHA-256 both match, so editing `config/india_aois.json` reprocesses every AOI.
 
 `--execute` fetches only the tiles that are missing. Before each AOI it stops if the ledger shows that the next request would exceed either the `--max-requests` value or the request and byte caps in the config.
+
+
+## Final cached investigation integration
+
+[Final report](reports/final-investigation/README.md) records equations, exact defaults, actual exposure and lease summaries, unchanged external-discrimination findings and blocked accuracy claims. Use the final README commands to launch. Verify with `python -B -m scripts.final_investigation --verify` and `python -B -m scripts.final_research_deliverables --verify`; neither runs scoring experiments, fits models or requests GEE. Builders without `--verify` refuse existing versioned targets and are for reproducing into an empty authorized workspace only. Preserve completed outputs.
+
+Private outputs: `outputs/phase25/experiments/final-investigation-v1/`; separate source, map-context, completion and reviewer inventories carry SHA256 checks. No external cohort threshold tuning. The new modelled exposure uses current196 weighted candidate fragments and is separate from preserved174 historical routed clusters. Representative-point whole-fragment assignment is approximate; cumulative reach areas must not be summed. Meghalaya water-support failure prevents NDTI association statistics. Brahmani16matched pairs are separate; rainfall-context OLS is descriptive, not causal.
+
+Focused checks:
+
+```powershell
+python -B -m pytest -q -p no:cacheprovider tests/test_final_investigation.py tests/test_phase23_dashboard_data.py tests/test_phase23m_routing_audit.py tests/test_phase23l_reach_integration.py tests/test_phase12d_matched_brahmani.py tests/test_investigation.py tests/test_external_cohort.py
+npm --prefix frontend test
+npm --prefix frontend run build
+python -B scripts/audit_publication.py
+```
+
+Private browser receipts/screenshots: `outputs/phase25/qa/final-investigation-app-v1/`. No raw licensed imagery, checkpoints or human-review identities enter Git. Code, sanitized aggregates, dataset card and conditional release manifest are the deliverable; publication/upload still needs author approval and verified rights.

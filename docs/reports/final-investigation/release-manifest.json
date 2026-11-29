@@ -1,0 +1,158 @@
+{
+  "version": "PREPARED_NOT_PUBLISHED",
+  "original_manifest_sha256": "ce8279c4cab99b9295b2cafa31eff298fea24abeee648eaa64982606403a3106",
+  "patches": 82,
+  "split_counts": {
+    "validation": 12,
+    "train": 70
+  },
+  "weak_pixel_counts": {
+    "0": 23834,
+    "255": 59282,
+    "4": 683,
+    "1": 168,
+    "2": 1
+  },
+  "split_weak_pixel_counts": {
+    "validation": {
+      "0": 3057,
+      "255": 9052,
+      "4": 95,
+      "1": 84
+    },
+    "train": {
+      "0": 20777,
+      "4": 588,
+      "255": 50230,
+      "1": 84,
+      "2": 1
+    }
+  },
+  "feature_names": [
+    "before_VV",
+    "before_VH",
+    "before_B2",
+    "before_B3",
+    "before_B4",
+    "before_NDVI",
+    "before_BSI",
+    "before_NDWI",
+    "after_VV",
+    "after_VH",
+    "after_B2",
+    "after_B3",
+    "after_B4",
+    "after_NDVI",
+    "after_BSI",
+    "after_NDWI",
+    "dVV",
+    "dVH",
+    "dNDVI",
+    "dBSI",
+    "slope",
+    "elevation",
+    "land_cover",
+    "rainfall",
+    "surface_water",
+    "fire_history",
+    "roads",
+    "geology",
+    "mining_context",
+    "before_crops",
+    "before_built",
+    "before_water",
+    "before_bare",
+    "before_dw_count",
+    "after_crops",
+    "after_built",
+    "after_water",
+    "after_bare",
+    "after_dw_count",
+    "burn_before",
+    "burn_after",
+    "fire_before_count",
+    "fire_after_count",
+    "ngdr_lithology_code",
+    "ngdr_lease_presence"
+  ],
+  "source_rights": {
+    "schema": "mci-original-release-readiness/1",
+    "original_manifest_sha256": "ce8279c4cab99b9295b2cafa31eff298fea24abeee648eaa64982606403a3106",
+    "patches": 82,
+    "publish_now": false,
+    "external_upload_authorized": false,
+    "target_repositories": [
+      "Zenodo",
+      "HuggingFace"
+    ],
+    "items": [
+      {
+        "product": "Processingandscoringsourcecode",
+        "decision": "CONDITIONAL_AUTHOR_LICENSE",
+        "blockers": [
+          "Noproject-wideLICENSEfound;authorsmustselectcompatiblecodelicense",
+          "Preserveattributionandthird-partydependencies"
+        ]
+      },
+      {
+        "product": "S1/S2featuresorRGB/indicesonlysubset",
+        "decision": "CONDITIONAL",
+        "rights": "Copernicuspermitsmodifieddatadistributionwithrequiredattribution",
+        "blockers": [
+          "Incompletelegacyoriginalsceneidentitycertification",
+          "Assemblemanifestandsource-specificnotices;doNOTbundleNGDR/NRSC/Planetassets"
+        ]
+      },
+      {
+        "product": "WorldCover2021,SRTM,CHIRPS,JRC,MODIS,DWcontexts",
+        "decision": "SOURCE_SPECIFIC_REVIEW",
+        "blockers": [
+          "Citesourcesandversions;verifyallproviderterms",
+          "Coarseinformationnotindependent30mmeasurements",
+          "Noall-in-onemixed-licenseblanketgrant"
+        ]
+      },
+      {
+        "product": "V2weakmasksanduncertainty",
+        "decision": "CONDITIONAL_NOT_GROUND_TRUTH",
+        "blockers": [
+          "Documentalgorithmicorigin,futurefollowupandunknownattribution",
+          "Traceeveryinputlicenseandcopyright;notverifiedmininglabels"
+        ]
+      },
+      {
+        "product": "V3.1model_readyNPZwithNGDRgeology/leasefields",
+        "decision": "BLOCKED_AS_BUNDLED",
+        "blockers": [
+          "NGDRproduct-specificredistributionunresolved;isolateeligiblebandsintonewpackagefirst"
+        ]
+      },
+      {
+        "product": "CoREIndiaSATv4geologyandPandelocators",
+        "decision": "BLOCKED_PENDING_PROVIDER",
+        "blockers": [
+          "V4licensing/temporal-correctionlineage",
+          "Pandeoriginallicenseand628crosswalk",
+          "Mappedgeologysourcepermissions"
+        ]
+      },
+      {
+        "product": "NRSC/Planetpixels,reviewpanels,privateannotationdata",
+        "decision": "EXCLUDE",
+        "blockers": [
+          "Exact-productexternalsharingunresolved/restricted",
+          "Revieweridentities/privateformsnotforpublicrelease"
+        ]
+      }
+    ],
+    "source_links": [
+      "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY",
+      "https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MCD64A1",
+      "https://geodataindia.gov.in/terms_conditions"
+    ],
+    "release_gate": "Manualrightsreview,completeprovenance,permittedsubsetlicense,PIIremoval,integrityandpublicationaudit;noDOIoruploadnow"
+  },
+  "upload_authorized": false,
+  "independent_mining_labels": 0
+}

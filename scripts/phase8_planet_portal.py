@@ -192,6 +192,9 @@ def main():
     from scripts.investigation_portal import studio_files
     try:experimental.update(studio_files(root))
     except (OSError,ValueError,KeyError,TypeError):print('Investigation Studio unavailable; historical views preserved',flush=True)
+    from scripts.final_investigation import files as final_files
+    try:experimental.update(final_files(root))
+    except (OSError,ValueError,KeyError,TypeError):print('Candidate-river integration unavailable or stale; withdrawn',flush=True)
     authority = f"127.0.0.1:{args.port}"
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler(dist, files, authority, experimental)) as server:
         print(f"Private portal: http://{authority}/" + ("#explorer-minemind" if args.without_planet else "#review"), flush=True)
