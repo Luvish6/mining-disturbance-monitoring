@@ -1,5 +1,9 @@
 # MineMind public research demo
 
+**Verified live:** https://minemind-research-demo.vercel.app (anonymous access, 2026-11-29).
+
+Deployment `dpl_DSURbWDZQipB3fmX8ujgvKYYwzvW` builds exact commit `07950b95f5d5e3e2c1349a6d5e483b2e5c5e8842` on `phase25-minechange-india`; production alias and all22asset hashes verified. Node22/Vite public build, default account resources, no paid add-ons or application Functions. Public release SHA256: `5c17df890b22e9550c8e450a5e30b293d281902c3f7762562b266c72b55a7e43`.
+
 A separate static Vite mode preserves the local Python portal and frozen results. Public surfaces are archived research, never live operational alerts. Independent mining accuracy remains undefined; experimental attenuation is not promoted.
 
 ## Build / run
@@ -28,4 +32,4 @@ Archived adaptive/attenuation and SSL/model comparisons remain separate from ind
 
 ## Verification
 
-`npm --prefix frontend test`; `npm --prefix frontend run test:public`; production/local builds; `python -B scripts/audit_publication.py` on the explicitly staged snapshot. Real browser QA is recorded privately in `outputs/phase25/qa/public-demo-v1/` and covers17routes, map/controls, browser-only previews and narrow layout. A final anonymous public deployment check must pass before claiming a live URL. No raw/restricted assets or QA browser profiles are committed.
+`npm --prefix frontend test`; `npm --prefix frontend run test:public`; production/local builds; `python -B scripts/audit_publication.py` on the explicitly staged snapshot. Real browser QA is recorded privately in `outputs/phase25/qa/public-demo-v1/` and covers17routes, map/controls, browser-only previews and narrow layout. Live anonymous verification passed:17routes ondesktop/390px,668FFRpaths/fourstations,Studio controls,two season previews,browser-only JPG/PNG preview,zeroPOSTs/consoleerrors/HTTPerrors;all22asset hashes match and protected-path probes reveal no private payload.18frontend tests plus3publication tests passed; production dependency audit reports0vulnerabilities. The normal local build also passed. No raw/restricted assets or QA browser profiles are committed.

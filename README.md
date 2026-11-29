@@ -211,4 +211,6 @@ Uploads are bounded8MB (pair files7.9MBcombined), previews<=4megapixels, georefe
 
 ### Public research demo build
 
+Live: **https://minemind-research-demo.vercel.app** — archived exploratory results, not operational alerts.
+
 See [public-demo deployment and rights guide](docs/public-demo.md). Build using `npm --prefix frontend run build:public`; preview at port5202 with `npm --prefix frontend run preview:public`. The separate allowlisted static build excludes local imagery services, restricted datasets and models. The normal local research launch remains unchanged.
