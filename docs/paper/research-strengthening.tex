@@ -1,0 +1,64 @@
+% Saved-result comparison from commit 9d10c29. No new fitting or scoring.
+\section{Exploratory Agricultural-Confusion Comparison}
+\label{sec:strengthening}
+This separately versioned ablation concerns the weighted evidence score, not a new independently validated mining classifier. Its cohort comprises the preserved 82 development patches and 19 eligible external context sites; the historical landscape, RGB benchmark and river results above remain separate experiments. The external cohort was already exposed. Configuration was frozen before the ablation evaluation, and only 70 TRAIN patches from 17 spatial groups supplied unlabelled support summaries. No external or TEST labels were used for parameter selection. \textbf{The attenuation is exploratory and not promoted.}
+
+\subsection{Frozen Attenuation and Support Rules}
+Let $S\in[0,100]$ be the original adaptive score, $V,B\in[0,1]$ the vegetation-loss and soil-exposure supports, and $p$ the maximum paired Dynamic World crop probability. Crop context is $C=q_{DW}p$, strengthened to $C=q_{DW}\sqrt{p}$ only where historical WorldCover also indicates cropland; $q_{DW}=\min(n_{DW}/46,1)$. Missing crop/count support is unknown and applies no numerical attenuation, rather than becoming a negative label. Historical land cover and algorithmic crop predictions are not independent mining references.
+
+The temporal factor $G$ is the clipped maximum early-to-late NDVI fluctuation across the two seasons, divided by the TRAIN 90th-percentile amplitude 0.16729265. Each subwindow requires two observations. Where these observations are absent, $G=\min(V,B)$ is a context-only fallback, not measured crop periodicity. The external caches lack these subwindows. For pair-only screening,
+\begin{equation}
+ A_{pair}=CG,\qquad S_{att}=S(1-A_{pair}).
+\end{equation}
+For a positive NDVI loss $L$ and bare-soil increase $E$, the retrospective diagnostics are
+\begin{align}
+ R&=\operatorname{clip}\!\left(\frac{NDVI_f-NDVI_a}{L},0,1\right),\\
+ P&=\operatorname{clip}\!\left(\frac{BSI_f-BSI_b}{E},0,1\right),\\
+ A_{retro}&=C(G+R+1-P)/3.
+\end{align}
+Subscripts $b,a,f$ denote before, after and follow-up. Retrospective use requires $L>0.05$, $E>0.02$, valid follow-up indices and at least two follow-up observations; otherwise the pair formula is retained. The 2025/26 follow-up is explicitly retrospective and does not influence pair-only outputs. The unchanged threshold is 60 with a minimum four connected 30\,m cells; spectral prerequisites and validity masks are preserved.
+
+The optional count-reliability variant replaces $w_k$ by $w_kQ_k$ before renormalization. Optical, SAR and follow-up count factors are clipped ratios to TRAIN references 60, 11 and 95, respectively. It additionally abstains below effective weight mass 0.6. Counts are sampling-support proxies, not calibrated quality or independent acquisition-day counts. Unknown local SAR layover/shadow, contextual accuracy and moisture effects are not fabricated. Figure~\ref{fig:strengthening-flow} separates these branches and evidence gates.
+
+\subsection{Identical-Support Candidate-Area Comparison}
+Table~\ref{tab:attenuation} and Fig.~\ref{fig:attenuation} compare attenuation and adaptive scoring on identical full valid support. Pair agricultural-context area decreases from 145.53 to 84.24\,ha (42.11\% reduction), while mining-context area decreases from 72.63 to 67.05\,ha (92.32\% candidate-area retention). Retrospective values are 115.11 to 52.02\,ha and 60.21 to 55.26\,ha, respectively. Retention is an area ratio among algorithmic candidates, \emph{not recall}. Agricultural contexts still have greater normalized candidate area than mining contexts (5.7547\% versus 1.8516\% pair-only). Selected sampling contexts are not current verified classes, so suppression does not establish specificity. No significance claim or independent accuracy estimate is supported.
+
+\input{docs/reports/research-strengthening/publication/table-context.tex}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{outputs/phase25/qa/research-strengthening-publication-v2/figures/fig1_adaptive_vs_attenuation.pdf}
+\caption{Original adaptive versus experimental attenuation at threshold60/minimum4cells on identical full valid support within each context and timing. Agricultural support is16,265cells and mining support40,236cells. Pair and retrospective estimates are separate; retrospective results use later observations. Contexts are exposed sampling roles,not independent reference classes. Panel scales differ explicitly. Area retention is not recall and reduced area is not validated specificity. The variant is exploratory and not promoted.}
+\label{fig:attenuation}
+\end{figure*}
+
+\subsection{Maharashtra Example and Reliability Failure}
+At Maharashtra site \texttt{kmc\_2f44e62637f5}, pair candidates decrease 53.46 to 18.54\,ha and retrospective candidates 42.66 to 16.56\,ha, on the same 4,096 valid cells (Fig.~\ref{fig:maharashtra}). On the fixed 594 original pair candidate pixels, 88.22\% show positive follow-up NDVI recovery while 85.52\% retain BSI above the before-season level. Thus partial vegetation recovery and residual soil exposure coexist. Historical agricultural context is not a verified 2023--25 mining-free reference, and removed pixels cannot be declared false positives.
+
+Count-reliability retains only 16.38\% of agricultural-context and 58.76\% of mining-context pair support (15.68\%/32.22\% retrospectively). Smaller total areas are therefore confounded by abstention. On identical reduced agricultural support, adaptive/reliability candidate fractions are 11.7073\%/11.3696\% pair-only and 9.1765\%/9.5686\% retrospective. The direction is inconsistent; reliability is not promoted (Table~\ref{tab:reliability}, Fig.~\ref{fig:reliability}). The unchanged baseline remains the application method.
+
+\input{docs/reports/research-strengthening/publication/table-reliability.tex}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{outputs/phase25/qa/research-strengthening-publication-v2/figures/fig2_reliability_coverage.pdf}
+\caption{Reliability coverage and matched-support trade-off. Hatched support abstains; it is not a verified negative. Agricultural comparison denominators are2,665pair and2,550retrospective common-valid cells. Smaller full-area totals cannot be interpreted as better specificity,and the common-support direction is inconsistent. Observation counts are not calibrated quality. No reliability-weighting promotion follows.}
+\label{fig:reliability}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{outputs/phase25/qa/research-strengthening-publication-v2/figures/fig3_maharashtra.pdf}
+\caption{Maharashtra agricultural-context example on4,096identical valid cells. Baseline candidate-pixel diagnostics show simultaneous vegetation recovery and residual bare-soil exposure. The site was already exposed; historical context does not certify agriculture or absence of mining. This is an explanatory case and not independent validation,an accuracy estimate,or a prospective early-warning result.}
+\label{fig:maharashtra}
+\end{figure*}
+
+\subsection{Independent Benchmark and River Eligibility}
+EuroMineNet offers expert annual footprints and potentially derivable2023--2024expansion/contraction,not Indian seasonal labels. Its cached development gate remains blocked by contributing-scene/visibility QA and unresolved Czechia mine-complex independence. Pan-ASGM geography/sensor interpretation and MACD source-date,split and license gates also remain unresolved. No eligible benchmark reference was scored; precision,recall,F1,IoU and the mining confusion matrix remain undefined.
+
+Official CPCB/NWIC CSVs advertised2021--2025contained741rows actually restricted to2021,including40exact target-station records and zero study-period rows. The CWC resource's1763records describe Balat/Umngi,not Lukha/Myntdu,and cannot be transferred across rivers. A targeted MSPCB report was not locally authenticated. Field-water/satellite association sample size is therefore zero. The existing separate Brahmani16-pair NDTI contrast remains descriptive; it does not validate these mining candidates. Neither pH nor NDTI is substituted for a calibrated turbidity or causal mining effect. The eligibility tables and exact source hashes accompany the reproducibility bundle.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{outputs/phase25/qa/research-strengthening-publication-v2/figures/fig4_method_and_evidence_gates.pdf}
+\caption{Conceptual architecture of the frozen comparison. TRAIN-only summaries,unchanged adaptive baseline,pair attenuation,explicitly retrospective recovery and optional count reliability remain separate. Full-support attenuation and reduced-common-support reliability comparisons are distinguished. Unresolved independent reference and water-record gates leave mining accuracy and association undefined. The diagram contains no new source imagery,predictions or admitted labels; no method is promoted.}
+\label{fig:strengthening-flow}
+\end{figure*}
+\clearpage

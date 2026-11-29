@@ -106,3 +106,8 @@ Existing private caches are required. No reinstall or liveGEE needed. `python -B
 ## Completion boundary
 
 No further model optimization or student annotation is required. Current accuracy claims remain unsupported by matched independent published labels; outfall/hydrological controls,adequate river support,discharge and product redistribution permissions also remain unavailable. These are explicit scientific blockers, not unfinished code that can be filled with invented values. Final test/browser/publication receipts and screenshots are recorded in the handoff.
+
+
+## Frozen research-strengthening publication integration
+
+Saved experiment 9d10c29 is included in the IEEE manuscript and [publication material](../research-strengthening/publication/README.md). Pair agricultural area 145.53 to 84.24 ha and mining-context area 72.63 to 67.05 ha use identical support. Retrospective results, Maharashtra recovery, reliability coverage loss and failed benchmark/water eligibility remain explicit. Attenuation is exploratory, not promoted; mining accuracy remains undefined. Four vector figures, editable tables, equations and captions were prepared without scoring, training, network or TEST access. Local build: `outputs/phase25/qa/research-strengthening-publication-v2/`.

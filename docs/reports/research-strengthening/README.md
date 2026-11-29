@@ -75,3 +75,8 @@ Builder sequence is `python -B -m scripts.research_strengthening freeze`, then `
 **Recommendation:** retain the original operationally disabled prototype; archive attenuation as an exploratory ablation and reject count-only reliability for promotion. Independent provider-supplied dated/qualified benchmark metadata and correctly dated target-river measurements are the essential evidence gaps. No student-led annotation, additional training, dashboard development or new phase is required.
 
 Source portability: protocol hashes retain actual executed Windows source bytes. The verifier accepts only LF/CRLF-equivalent source (Git checkout normalization), rejects substantive edits, and never normalizes raster/data hashes. The canonical LF source hash is recorded separately in results.json; original private receipts remain unchanged.
+
+
+## Frozen research-strengthening publication integration
+
+Saved experiment 9d10c29 is included in the IEEE manuscript and [publication material](publication/README.md). Pair agricultural area 145.53 to 84.24 ha and mining-context area 72.63 to 67.05 ha use identical support. Retrospective results, Maharashtra recovery, reliability coverage loss and failed benchmark/water eligibility remain explicit. Attenuation is exploratory, not promoted; mining accuracy remains undefined. Four vector figures, editable tables, equations and captions were prepared without scoring, training, network or TEST access. Local build: `outputs/phase25/qa/research-strengthening-publication-v2/`.
