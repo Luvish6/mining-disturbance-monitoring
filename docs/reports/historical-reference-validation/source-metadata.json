@@ -1,0 +1,56 @@
+{
+  "retrieved": "2026-11-29",
+  "successful_bounded_metadata_responses": 8,
+  "measured_response_body_bytes": 88841,
+  "scope": "Only these direct API/code responses are metered; browser search traffic and headers not measured. No imagery or mask download.",
+  "responses": [
+    {
+      "name": "eurominenet_tree",
+      "url": "https://api.github.com/repos/AI4RS/EuroMineNet/git/trees/main?recursive=1",
+      "bytes": 1973,
+      "sha256": "19c8f64399da72dffbb1b6279d667937e4c3b10684aacc6f11c76ae8a9e6496d"
+    },
+    {
+      "name": "tropical_tree",
+      "url": "https://api.github.com/repos/p0017/Mapping-Mining-Areas/git/trees/main?recursive=1",
+      "bytes": 36246,
+      "sha256": "d087cc18440ae19810ec2766ed0c71cb49e6eb24dcd146304daca30f9582138e"
+    },
+    {
+      "name": "copper_metadata",
+      "url": "https://api.figshare.com/v2/articles/28680863",
+      "bytes": 7123,
+      "sha256": "82c5b0759a235196cbeac7620494cb3721a12f663702f63143e6f58c6ad9f831"
+    },
+    {
+      "name": "eurominenet_issues",
+      "url": "https://api.github.com/repos/AI4RS/EuroMineNet/issues?state=all&per_page=10",
+      "bytes": 5034,
+      "sha256": "2d994175fa832b80f91228be4db173344dd60bd2d5cca6d635abb463c345a534"
+    },
+    {
+      "name": "eurominenet_preprocess",
+      "url": "https://raw.githubusercontent.com/AI4RS/EuroMineNet/e4f8d84a82d41806182d6b1f6b0d0cb1e1f2405f/preprocess.py",
+      "bytes": 17673,
+      "sha256": "0091926c12fcdd044703c8680ef28261c7fa231c0cd5602a218de0229bccd549"
+    },
+    {
+      "name": "tropical_readme",
+      "url": "https://raw.githubusercontent.com/p0017/Mapping-Mining-Areas/36d7cc3312bd8c9c4daf4098a6a09789be749fcd/README.md",
+      "bytes": 8261,
+      "sha256": "778fe5771fbeda26f9f74d6ad2bb137b455aa656c48bc40997114e8600c21509"
+    },
+    {
+      "name": "bengaluru_17321285",
+      "url": "https://zenodo.org/api/records/17321285",
+      "bytes": 6054,
+      "sha256": "8538a669f6aa1a8c7ebdfab46b3b08b5ed268937fdee2d0df85732f65a571605"
+    },
+    {
+      "name": "bengaluru_17322409",
+      "url": "https://zenodo.org/api/records/17322409",
+      "bytes": 6477,
+      "sha256": "d22fd35bd0659ab95e0973eaa2b204a5e8620b3bfbd6834867190c6628f47ee0"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+scope,before_year,after_year,points,countries,stable_absent,stable_present,absent_to_present,present_to_absent,interpretation
+global,2016,2024,200,45,129,55,13,3,"annual point presence, NOT qualified change-area truth"
+global,2023,2024,200,45,132,67,1,0,"annual point presence, NOT qualified change-area truth"
+IND,2016,2024,14,1,8,4,2,0,"annual point presence, NOT qualified change-area truth"
+IND,2023,2024,14,1,8,6,0,0,"annual point presence, NOT qualified change-area truth"
