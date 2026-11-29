@@ -1,0 +1,110 @@
+{
+  "indian_weighted_mining_change": {
+    "eligible_reference_sets": 0,
+    "accepted_positive_labels": 0,
+    "accepted_negative_labels": 0,
+    "eligible_independent_sites": 0,
+    "confusion_matrix": null,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "iou": null,
+    "status": "UNDEFINED_NO_COMPATIBLE_INDEPENDENT_LABELS"
+  },
+  "rgb_benchmark": {
+    "metric_kind": "FROZEN_EXTERNAL_RGB_ACCURACY_NOT_INDIAN_SENTINEL",
+    "source_sha256": "3d4208045b5f8fa3f3586dcc1ee429f30f17e22826f75fc74a8229d0ebade1aa",
+    "reused_not_rescored": true,
+    "confusion_matrix": [
+      [
+        3164101,
+        346141
+      ],
+      [
+        314144,
+        107774
+      ]
+    ],
+    "precision": 0.2374321183481489,
+    "recall": 0.2554382605150764,
+    "f1": 0.24610627825167583,
+    "iou": 0.14031994937888886,
+    "fpr": 0.09860887084138359,
+    "positives": 421918
+  },
+  "historical_agreement": [
+    {
+      "mode": "pair",
+      "weighting": "equal",
+      "sites": 9,
+      "candidate_ha": 53.91,
+      "inside_2019_footprint_ha": 46.98,
+      "historical_footprint_ha": 1292.3999999999999,
+      "candidate_inside_fraction": 0.8714524207011686,
+      "historical_area_with_candidate_fraction": 0.036350974930362115,
+      "metric_kind": "SPATIAL_COLOCATION_NOT_PRECISION_RECALL_OR_IOU"
+    },
+    {
+      "mode": "pair",
+      "weighting": "physical",
+      "sites": 9,
+      "candidate_ha": 63.089999999999996,
+      "inside_2019_footprint_ha": 53.64,
+      "historical_footprint_ha": 1292.3999999999999,
+      "candidate_inside_fraction": 0.8502139800285307,
+      "historical_area_with_candidate_fraction": 0.0415041782729805,
+      "metric_kind": "SPATIAL_COLOCATION_NOT_PRECISION_RECALL_OR_IOU"
+    },
+    {
+      "mode": "pair",
+      "weighting": "adaptive",
+      "sites": 9,
+      "candidate_ha": 63.18,
+      "inside_2019_footprint_ha": 54.089999999999996,
+      "historical_footprint_ha": 1292.3999999999999,
+      "candidate_inside_fraction": 0.8561253561253561,
+      "historical_area_with_candidate_fraction": 0.041852367688022286,
+      "metric_kind": "SPATIAL_COLOCATION_NOT_PRECISION_RECALL_OR_IOU"
+    },
+    {
+      "mode": "retrospective",
+      "weighting": "equal",
+      "sites": 9,
+      "candidate_ha": 47.43,
+      "inside_2019_footprint_ha": 42.66,
+      "historical_footprint_ha": 1292.3999999999999,
+      "candidate_inside_fraction": 0.8994307400379506,
+      "historical_area_with_candidate_fraction": 0.033008356545961,
+      "metric_kind": "SPATIAL_COLOCATION_NOT_PRECISION_RECALL_OR_IOU"
+    },
+    {
+      "mode": "retrospective",
+      "weighting": "physical",
+      "sites": 9,
+      "candidate_ha": 55.35,
+      "inside_2019_footprint_ha": 48.87,
+      "historical_footprint_ha": 1292.3999999999999,
+      "candidate_inside_fraction": 0.8829268292682927,
+      "historical_area_with_candidate_fraction": 0.037813370473537604,
+      "metric_kind": "SPATIAL_COLOCATION_NOT_PRECISION_RECALL_OR_IOU"
+    },
+    {
+      "mode": "retrospective",
+      "weighting": "adaptive",
+      "sites": 9,
+      "candidate_ha": 55.53,
+      "inside_2019_footprint_ha": 49.14,
+      "historical_footprint_ha": 1292.3999999999999,
+      "candidate_inside_fraction": 0.8849270664505673,
+      "historical_area_with_candidate_fraction": 0.03802228412256267,
+      "metric_kind": "SPATIAL_COLOCATION_NOT_PRECISION_RECALL_OR_IOU"
+    }
+  ],
+  "nrsc_qualified_windows": 0,
+  "student_annotation_required": false,
+  "historical_reviews": "Preserved,optional documentation; not ground truth",
+  "operational_alerts": 0,
+  "new_gee_requests": 0,
+  "new_model_fits": 0,
+  "new_test_payload_access": false
+}

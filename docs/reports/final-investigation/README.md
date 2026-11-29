@@ -6,6 +6,10 @@ The original objective was early detection of illegal artisanal mining and downs
 
 No new training, GEE requests, downloads or discrimination tuning. Reused the completed5,472external settings at41d4dc2; preserved the original82, all20external sites (19eligible), models, prior results and TEST. No optional TRAIN-only discrimination revision was necessary for completion.
 
+## Automated validation closure
+
+[Final automated external-reference evaluation](../automated-external-validation/README.md) supersedes student-review next steps. Student-led annotation is not required. Published independent labels were screened automatically; none matches the frozen mining-change evaluation gates. Accuracy/confusion matrix remain undefined. Existing human reviews and73blank rows are optional historical documentation,not reference truth. No new reviewer tasks or development phases are proposed. Historical footprint co-location and NRSC qualification are explicitly separate from accuracy.
+
 ## Method and equations
 
 Seasons:[2023-11-01,2024-04-01),[2024-11-01,2025-04-01);2025-26follow-up is retrospective only. Source-registered CRS/affines, valid masks and observation counts remain attached. Define clip(x)=min(1,max(0,x)), delta=after-before:
@@ -101,4 +105,4 @@ Existing private caches are required. No reinstall or liveGEE needed. `python -B
 
 ## Completion boundary
 
-No further model optimization proposed. Remaining external dependencies are independent dated reference polygons/reviewer adjudication,verified outfalls and hydrological controls,adequate field or satellite river support,discharge and product redistribution permissions. These are explicit scientific blockers, not unfinished code that can be filled with invented values. Final test/browser/publication receipts and screenshots are recorded in the handoff.
+No further model optimization or student annotation is required. Current accuracy claims remain unsupported by matched independent published labels; outfall/hydrological controls,adequate river support,discharge and product redistribution permissions also remain unavailable. These are explicit scientific blockers, not unfinished code that can be filled with invented values. Final test/browser/publication receipts and screenshots are recorded in the handoff.

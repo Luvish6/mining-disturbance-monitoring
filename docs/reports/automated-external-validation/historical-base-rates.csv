@@ -1,0 +1,7 @@
+mode,weighting,sites,valid_area_ha,footprint_area_ha,historical_area_fraction,selection
+pair,equal,9,3252.6,1292.3999999999999,0.3973436635307139,Mine-centredhistoricalsourcebiased;notrandomIndiaassessment
+pair,physical,9,3252.6,1292.3999999999999,0.3973436635307139,Mine-centredhistoricalsourcebiased;notrandomIndiaassessment
+pair,adaptive,9,3252.6,1292.3999999999999,0.3973436635307139,Mine-centredhistoricalsourcebiased;notrandomIndiaassessment
+retrospective,equal,9,3252.6,1292.3999999999999,0.3973436635307139,Mine-centredhistoricalsourcebiased;notrandomIndiaassessment
+retrospective,physical,9,3252.6,1292.3999999999999,0.3973436635307139,Mine-centredhistoricalsourcebiased;notrandomIndiaassessment
+retrospective,adaptive,9,3252.6,1292.3999999999999,0.3973436635307139,Mine-centredhistoricalsourcebiased;notrandomIndiaassessment
