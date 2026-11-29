@@ -1,0 +1,23 @@
+{
+  "anonymous_access": true,
+  "bytes": 20406381,
+  "sha256": "a36e3128fb356d76b4d5131e8d2546cab953dac0349991a4396722d2ae79e3b8",
+  "md5": "md5:d58f119c08c6b777a8b95fe482e80608",
+  "crc": true,
+  "checksums_verified": 515,
+  "patches": 82,
+  "creators": [
+    {
+      "name": "Vashisth, Sanchit",
+      "affiliation": null
+    },
+    {
+      "name": "RAMCHANDANI, LUVISH",
+      "affiliation": null
+    }
+  ],
+  "doi": "10.5281/zenodo.24655531",
+  "conceptdoi": "10.5281/zenodo.24655530",
+  "archive_unchanged": true,
+  "metadata_caveat": "Published description retains stale draft sentence No DOI or platform upload has been performed; archived CITATION has original single creator. External citation updated; no archive changed."
+}

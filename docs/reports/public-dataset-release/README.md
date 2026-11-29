@@ -1,6 +1,6 @@
-# MineChange-India v1.0 — local public-release candidate
+# MineChange-India v1.0 — preparation and publication record
 
-Prepared 2026-11-29. **Not uploaded or published. No DOI assigned.** This is an isolated open-source subset of the verified private 82-patch V3.1 bundle, not the website's three-window demonstration. The private dataset, historical results and TEST seal are unchanged.
+Prepared 2026-11-29; subsequently published by the authors on Zenodo. **Version DOI: https://doi.org/10.5281/zenodo.24655531**. See [published citation and verification](published.md). The sections below describe the historical preparation; the archive is unchanged. This is an isolated open-source subset of the verified private 82-patch V3.1 bundle, not the website's three-window demonstration. The private dataset, historical results and TEST seal are unchanged.
 
 ## Artifact and verification
 

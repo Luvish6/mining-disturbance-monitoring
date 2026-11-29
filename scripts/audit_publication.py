@@ -15,7 +15,7 @@ ROOT_FILES = {'.gitignore', '.gitattributes', '.env.example', 'AGENTS.md', 'CLAU
               'main.py', 'phase2.py', 'phase3.py', 'phase3_data.py', 'check_boundary.py',
               'requirements.txt', 'requirements-phase3.txt'}
 ALLOWED_DIRS = {'src', 'tests', 'config', 'gee_js', 'docs', 'scripts', '.githooks'}
-TEXT_SUFFIXES = {'.py', '.js', '.md', '.txt', '.csv', '.json', '.yml', '.yaml', '.toml', '.sh', '.tex', '.bib'}
+TEXT_SUFFIXES = {'.py', '.js', '.md', '.txt', '.csv', '.json', '.yml', '.yaml', '.toml', '.sh', '.tex', '.bib', '.cff'}
 BLOCKED_SUFFIXES = {'.zip', '.7z', '.rar', '.gz', '.tar', '.tif', '.tiff', '.jp2', '.img',
                     '.vrt', '.nc', '.hdf', '.h5', '.gpkg', '.shp', '.kml', '.kmz', '.png',
                     '.jpg', '.jpeg', '.pdf', '.npy', '.npz', '.pkl', '.pt', '.pth', '.joblib',

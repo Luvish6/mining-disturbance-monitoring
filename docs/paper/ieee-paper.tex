@@ -42,6 +42,7 @@ This work addresses three questions:
 \item A controlled SAR/optical/fusion/terrain ablation.
 \item An exposure--observability framework linking disturbance to river reaches.
 \item A documented negative result on narrow-channel water-colour observability.
+\item An openly archived MineChange-India weakly annotated research dataset: 82 patches (70 TRAIN, 12 VAL), 33 predictor channels and eight QA fields on a 30~m grid, with explicit provenance and validity masks~\cite{minechangeindia}.
 \end{enumerate}
 
 \section{Study Area and Data}
@@ -187,7 +188,7 @@ A preregistered multi-sensor screen detects a coherent, SAR-corroborated land-di
 \end{itemize}
 
 \section*{Data and Code Availability}
-Code, preregistrations and result summaries are available at \url{https://github.com/Luvish6/mining-disturbance-monitoring}. Raw commercial imagery is not redistributed.
+Code, preregistrations and result summaries are available at \url{https://github.com/Luvish6/mining-disturbance-monitoring}. Raw commercial imagery is not redistributed. MineChange-India v1.0 is publicly available on Zenodo at \url{https://doi.org/10.5281/zenodo.24655531}; the all-versions DOI is \url{https://doi.org/10.5281/zenodo.24655530}~\cite{minechangeindia}. The release contains 82 georeferenced patches (70 TRAIN, 12 VAL), 33 predictor channels and eight QA fields on a 30~m grid. Project contributions are CC BY 4.0, with upstream notices preserved. Annotations are algorithmic weak hypotheses, not verified mining ground truth. Original scene identities remain incomplete for 80 legacy patches, and later follow-up inputs make label interpretation retrospective. Restricted imagery and sealed TEST data are excluded; independent mining accuracy remains undefined.
 
 \begin{thebibliography}{00}
 \bibitem{s1} European Space Agency, ``Sentinel-1 SAR GRD,'' Copernicus programme, accessed via Google Earth Engine.
@@ -201,6 +202,7 @@ Code, preregistrations and result summaries are available at \url{https://github
 \bibitem{ffr} G. Grill \emph{et al.}, ``Mapping the world's free-flowing rivers,'' \emph{Nature}, vol. 569, pp. 215--221, 2019.
 \bibitem{chirps} C. Funk \emph{et al.}, ``The climate hazards infrared precipitation with stations,'' \emph{Sci. Data}, vol. 2, 150066, 2015.
 \bibitem{minenetcd} HZDR-FWGEL, ``MineNetCD256 dataset,'' Hugging Face, 2024.
+\bibitem{minechangeindia} S. Vashisth and L. Ramchandani, ``MineChange-India: A Multi-Sensor Weakly Annotated Dataset for Mining-Related Land Disturbance Research,'' version 1.0, Zenodo, 2026, doi: 10.5281/zenodo.24655531.
 \end{thebibliography}
 
 \end{document}

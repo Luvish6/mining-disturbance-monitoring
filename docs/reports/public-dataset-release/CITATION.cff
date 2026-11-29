@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this dataset and retain the upstream source notices."
+type: dataset
+title: "MineChange-India: A Multi-Sensor Weakly Annotated Dataset for Mining-Related Land Disturbance Research"
+version: "1.0"
+date-released: "2026-11-29"
+authors:
+  - family-names: Vashisth
+    given-names: Sanchit
+  - family-names: Ramchandani
+    given-names: Luvish
+doi: 10.5281/zenodo.24655531
+url: "https://zenodo.org/records/24655531"
+license: CC-BY-4.0
+repository-code: "https://github.com/Luvish6/mining-disturbance-monitoring"

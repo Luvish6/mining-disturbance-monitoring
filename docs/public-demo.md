@@ -33,3 +33,8 @@ Archived adaptive/attenuation and SSL/model comparisons remain separate from ind
 ## Verification
 
 `npm --prefix frontend test`; `npm --prefix frontend run test:public`; production/local builds; `python -B scripts/audit_publication.py` on the explicitly staged snapshot. Real browser QA is recorded privately in `outputs/phase25/qa/public-demo-v1/` and covers17routes, map/controls, browser-only previews and narrow layout. Live anonymous verification passed:17routes ondesktop/390px,668FFRpaths/fourstations,Studio controls,two season previews,browser-only JPG/PNG preview,zeroPOSTs/consoleerrors/HTTPerrors;all22asset hashes match and protected-path probes reveal no private payload.18frontend tests plus3publication tests passed; production dependency audit reports0vulnerabilities. The normal local build also passed. No raw/restricted assets or QA browser profiles are committed.
+
+
+## Published Open Dataset section
+
+Overview and Evidence include an Open Dataset section linking directly to Zenodo v1.0 (10.5281/zenodo.24655531), its20,406,381byte ZIP and all-versions DOI10.5281/zenodo.24655530. It exposes only bibliographic metadata/statistics, not additional raster assets. Creators: Sanchit Vashisth and Luvish Ramchandani.82patches/70TRAIN/12VAL/33predictors/8QA/30m; weak annotations, incomplete original scene IDs, retrospective label limitations and unknown mining accuracy remain prominent. Existing pinned public-demo data/algorithms are unchanged.

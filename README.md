@@ -218,4 +218,15 @@ See [public-demo deployment and rights guide](docs/public-demo.md). Build using 
 
 ### MineChange-India dataset release candidate
 
-The [public dataset preparation record](docs/reports/public-dataset-release/README.md) documents the locally prepared 82-patch open-source subset, checksums, offline loader and Zenodo/Hugging Face/Kaggle metadata. It excludes restricted assets and TEST. Weak annotations are not verified mining ground truth; incomplete legacy scene IDs remain disclosed. The ZIP is local and ignored, not uploaded.
+The [public dataset preparation record](docs/reports/public-dataset-release/README.md) documents the locally prepared 82-patch open-source subset, checksums, offline loader and Zenodo/Hugging Face/Kaggle metadata. It excludes restricted assets and TEST. Weak annotations are not verified mining ground truth; incomplete legacy scene IDs remain disclosed. Version 1.0 is published on Zenodo; local payloads remain Git-ignored.
+
+
+### Open dataset — Zenodo v1.0
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24655531.svg)](https://doi.org/10.5281/zenodo.24655531)
+
+**MineChange-India: A Multi-Sensor Weakly Annotated Dataset for Mining-Related Land Disturbance Research** — Sanchit Vashisth and Luvish Ramchandani (2026).
+
+[Download v1.0 ZIP (19.46 MiB)](https://zenodo.org/records/24655531/files/MineChange-India-v1.0.zip?download=1) · [All versions](https://doi.org/10.5281/zenodo.24655530) · [Citation and verification](docs/reports/public-dataset-release/published.md)
+
+82 patches: **70 TRAIN / 12 VAL, 33 predictor channels, 8 QA fields, 30 m grid**. CC BY 4.0 for project contributions with upstream notices. These are algorithm-generated weak annotations, **not verified mining ground truth**. Legacy original scene IDs remain incomplete for 80 patches; later follow-up informs retrospective labels. Restricted imagery and sealed TEST are excluded. Independent mining accuracy remains undefined.

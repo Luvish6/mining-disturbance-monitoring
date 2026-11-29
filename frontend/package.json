@@ -6,7 +6,7 @@
     "dev": "vite --host 127.0.0.1",
     "check": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
-    "test": "node --experimental-strip-types --test ../tests/frontend_geo_utils.test.js ../tests/frontend_india_data.test.js ../tests/frontend_studio.test.js",
+    "test": "node --experimental-strip-types --test ../tests/frontend_geo_utils.test.js ../tests/frontend_india_data.test.js ../tests/frontend_studio.test.js ../tests/frontend_dataset_release.test.js",
     "build:public": "node scripts/check-public-demo.mjs && tsc --noEmit && vite build --config vite.public.config.ts --mode public-demo",
     "preview:public": "vite preview --config vite.public.config.ts --mode public-demo --host 127.0.0.1 --port 5202",
     "test:public": "node --experimental-strip-types --test ../tests/frontend_public_demo.test.js"
