@@ -1,3 +1,4 @@
+import {PUBLIC_DEMO,PublicImagery,PublicComparisons} from './public-demo';
 import {useEffect, useRef, useState} from 'react';
 import {Crosshair, Layers, Minus, PanelLeft, Plus} from 'lucide-react';
 import './explorer.css';
@@ -57,7 +58,7 @@ function SiteMap({site}: {site: string}) {
     <div className="explorer-map" role="region" aria-label="Georeferenced site imagery and review polygons">
       <div className="explorer-map-head"><span>{site} · {siteModes[mode]}</span><span>{d.crs} · North ↑</span></div>
       <svg width="70%" style={{maxHeight:'68%'}} viewBox={'0 0 '+width+' '+height} aria-label="Native 30 m raster and candidate outlines">
-        <image href={localSnapshot+'india-sites/'+site+'/'+layer+'.png'} width={width} height={height} style={{imageRendering:'pixelated'}}/>
+        <image href={(d as Site&{images?:Record<string,string>}).images?.[layer]??(localSnapshot+'india-sites/'+site+'/'+layer+'.png')} width={width} height={height} style={{imageRendering:'pixelated'}}/>
         {showPolygons && d.candidates.map(row=><path key={row.id} aria-label="Review candidate outline"
           d={row.rings.map(ring=>'M'+ring.map(([x,y])=>x.toFixed(3)+','+y.toFixed(3)).join(' L')+' Z').join(' ')}
           fill="none" stroke={row.id===candidate?'#fff':'#ffc16e'} strokeWidth={0.16}/>)}
@@ -168,6 +169,7 @@ export function Explorer({hash = ''}: {hash?: string}) {
     const controller = new AbortController();
     fetch(import.meta.env.BASE_URL+'local/explorer.json', {signal: controller.signal})
       .then(response => { if (!response.ok) throw Error('Unavailable'); return response.json(); })
+      .then(async value => { if(PUBLIC_DEMO&&value.tile_files)value.tiles=await Promise.all(value.tile_files.map((name:string)=>fetch(import.meta.env.BASE_URL+'local/'+name,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error('Tile unavailable');return r.json();})));return value; })
       .then(value => { if (!value.tiles?.length || value.tiles.some((t: {split?: string}) => t.split === 'test')) throw Error('Invalid roster'); setData(value); })
       .catch(() => { if (!controller.signal.aborted) setFailed(true); });
     return () => controller.abort();
@@ -201,10 +203,10 @@ export function Explorer({hash = ''}: {hash?: string}) {
     });
     ctx.putImageData(frame, 0, 0);
   }, [tile, layer, limit, categories, india]);
-  if (hash.startsWith('#explorer-upload')) return <ImageryUpload/>;
+  if (hash.startsWith('#explorer-upload')) return PUBLIC_DEMO?<PublicImagery/>:<ImageryUpload/>;
   if (hash.startsWith('#explorer-studio')) return <InvestigationStudio/>;
-  if (hash.startsWith('#explorer-minemind')) return <MineMind/>;
-  if (hash.startsWith('#explorer-experimental')) return <ExperimentalPredictions/>;
+  if (hash.startsWith('#explorer-minemind')) return PUBLIC_DEMO?<PublicComparisons/>:<MineMind/>;
+  if (hash.startsWith('#explorer-experimental')) return PUBLIC_DEMO?<PublicComparisons/>:<ExperimentalPredictions/>;
   if (india) return <CandidateExplorer toggle={()=>setIndia(false)} initial={deep?.[1]} site={deep?.[2] === 'site'}/>;
   return <>
     <div className="toolbar"><Layers size={18}/><b>Satellite Explorer</b><button onClick={()=>setIndia(true)}>Indian candidates</button><a href="#explorer-experimental">Experimental U-Net</a><a href="#explorer-minemind">MineMind SSL</a><a href="#explorer-studio">Investigation Studio</a><a href="#explorer-upload">Analyse imagery</a><span>/</span><span>Regional monitoring</span><span className="badge neutral">Exploratory</span></div>

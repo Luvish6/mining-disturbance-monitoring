@@ -1,0 +1,6 @@
+public/
+dist/
+dist-public/
+node_modules/
+.env*
+public-demo/

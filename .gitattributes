@@ -6,3 +6,6 @@
 
 # Preserve the preexisting README final blank line without changing the source.
 README.md whitespace=-blank-at-eof
+
+# Public demo manifest hashes must survive Windows/Linux checkout.
+frontend/demo-data/** text eol=lf

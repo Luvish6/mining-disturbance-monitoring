@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {calculate} from '../frontend/src/studio-math.ts';
+import {publicExport} from '../frontend/src/public-demo-math.ts';
+const base=new URL('../frontend/demo-data/',import.meta.url);
+const snapshot=JSON.parse(fs.readFileSync(new URL('__experimental__/studio/snapshot.json',base)));
+test('public permitted subset preserves score sum, missingness and spatial provenance',()=>{for(const row of snapshot.patches){const p=JSON.parse(fs.readFileSync(new URL('__experimental__/studio/'+row.id+'.json',base)));assert.equal(p.split,'train');assert.deepEqual(Object.keys(p.modes),['pair']);assert.equal(Object.keys(p.context).length,0);assert(p.modes.pair.contributions.slice(3).every(a=>a.flat().every(x=>x===null)));const r=calculate(p.modes.pair,snapshot.config.adaptive_weights.pair,60);for(let i=0;i<r.score.length;i++)if(Number.isFinite(r.score[i]))assert(Math.abs(r.score[i]-r.contributions.reduce((s,a)=>s+a[i],0))<1e-8);assert.equal(p.lonlat_grid.length,p.shape[0]+1);}});
+test('exports use supplied geographic corners and preserve UNKNOWN/no alerts',()=>{const p={id:'fixture',shape:[2,2],affine:[30,0,0,0,-30,60],lonlat_grid:[[[90,25],[91,25],[92,25]],[[90,24],[91,24],[92,24]],[[90,23],[91,23],[92,23]]]};const r={clusters:[[0,1,2,3]],score:[70,80,90,60]};const d=publicExport(p,r,60,[1,1,1,0,0,0,0]);assert.equal(d.geojson.features[0].properties.area_m2,3600);assert.equal(d.geojson.features[0].properties.mining_attribution,'UNKNOWN');assert.equal(d.geojson.features[0].properties.operational_alerts,0);assert.deepEqual(d.geojson.features[0].geometry.geometries[0].coordinates[0],[[90,25],[90,24],[91,24],[91,25],[90,25]]);assert(d.csv.includes('REVIEW_REQUIRED'));assert.throws(()=>publicExport({...p,lonlat_grid:undefined},r,60,[]));});

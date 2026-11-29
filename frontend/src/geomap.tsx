@@ -1,3 +1,4 @@
+import {PUBLIC_DEMO} from './public-demo';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {Layers, Minus, Plus, RotateCcw} from 'lucide-react';
 import './geomap.css';
@@ -29,7 +30,7 @@ export function GeoMap({district}: {district: string}) {
   const [geo, setGeo] = useState<Geo>();
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [view, setView] = useState<View>({k: 1, tx: 0, ty: 0});
-  const [on, setOn] = useState<Record<LayerKey, boolean>>({districts: true, rivers: true, chains: true, stations: true, aois: true});
+  const [on, setOn] = useState<Record<LayerKey, boolean>>({districts: !PUBLIC_DEMO, rivers: true, chains: true, stations: true, aois: !PUBLIC_DEMO});
   const [tip, setTip] = useState<{x: number; y: number; text: string}>();
   const [panel, setPanel] = useState(() => typeof innerWidth === 'number' ? innerWidth >= 1280 : true);
   const svg = useRef<SVGSVGElement>(null);
@@ -123,7 +124,7 @@ export function GeoMap({district}: {district: string}) {
     <div className={'geolayers' + (panel ? '' : ' closed')}>
       <button className="geolayers-toggle" onClick={() => setPanel(!panel)} aria-expanded={panel}><Layers size={15}/> Layers</button>
       {panel && <>
-        {LAYERS.map(([k, label, note]) => <label key={k} className={'layer l-' + k}>
+        {LAYERS.filter(([k])=>!PUBLIC_DEMO||!['districts','aois'].includes(k)).map(([k, label, note]) => <label key={k} className={'layer l-' + k}>
           <input type="checkbox" checked={on[k]} onChange={() => setOn({...on, [k]: !on[k]})}/>
           <span className="swatch" aria-hidden/><span>{label}<small>{note}</small></span></label>)}
         {on.aois && <div className="ramp" aria-label="AOI candidate density classes, ha per 100 ha">
@@ -131,6 +132,6 @@ export function GeoMap({district}: {district: string}) {
         <small className="unavail">Not shown: {geo.unavailable.join('; ')}.</small>
       </>}
     </div>
-    <div className="geonote">GAUL 2025 · HydroSHEDS FFR (modelled) · CPCB · Phase 22X — offline vector map, no basemap tiles</div>
+    <div className="geonote">{PUBLIC_DEMO?'HydroSHEDS FFR / Grill et al.2019 (CC BY4.0, modelled) · CPCB station coordinates · Private boundaries withheld':'GAUL 2025 · HydroSHEDS FFR (modelled) · CPCB · Phase 22X — offline vector map, no basemap tiles'}</div>
   </div>;
 }

@@ -3,6 +3,8 @@
 Heuristic checks complement manual licensing/privacy review; never print secret values.
 """
 import argparse
+import hashlib
+import json
 import re
 import subprocess
 from pathlib import PurePosixPath
@@ -32,6 +34,21 @@ ASSIGNMENT = re.compile(r"(?i)\b(?:api[_-]?key|access[_-]?token|refresh[_-]?toke
 def git(*args):
     return subprocess.check_output(['git', *args])
 
+
+# Explicitly reviewed public demo, not permission to publish arbitrary frontend assets.
+PUBLIC_DEMO_RELEASE_SHA256 = "5c17df890b22e9550c8e450a5e30b293d281902c3f7762562b266c72b55a7e43"
+
+def public_demo_inventory(raw):
+    if hashlib.sha256(raw).hexdigest() != PUBLIC_DEMO_RELEASE_SHA256:
+        raise ValueError('Public demo release is not the reviewed version')
+    manifest = json.loads(raw)
+    assets = manifest['assets']
+    for name, digest in assets.items():
+        path = PurePosixPath(name)
+        if path.is_absolute() or '..' in path.parts or path.suffix not in {'.json', '.csv'} or not re.fullmatch('[0-9a-f]{64}', digest):
+            raise ValueError('Invalid public demo text inventory')
+    return {'frontend/demo-data/' + k: v for k, v in assets.items()} | {'frontend/demo-data/release.json': PUBLIC_DEMO_RELEASE_SHA256}
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
@@ -46,6 +63,10 @@ def main():
         paths = git('ls-files', '-z').decode().split('\0')
         prefix = ':'
     failures, total, count = [], 0, 0
+    demo_hashes = {}
+    if 'frontend/demo-data/release.json' in paths:
+        try: demo_hashes = public_demo_inventory(git('show', prefix + 'frontend/demo-data/release.json'))
+        except (ValueError, KeyError, TypeError): failures.append(('frontend/demo-data/release.json', 'unreviewed public demo release'))
     for name in filter(None, paths):
         path = PurePosixPath(name)
         if name == 'outputs/.gitkeep':
@@ -56,8 +77,10 @@ def main():
         allowed = name in ROOT_FILES or (path.parts[0] in ALLOWED_DIRS and
                    (path.suffix.lower() in TEXT_SUFFIXES or path.parts[0] == '.githooks'))
         if path.parts[0] == 'frontend':
-            allowed = (name in {'frontend/.gitignore', 'frontend/index.html', 'frontend/package.json',
-                                'frontend/package-lock.json', 'frontend/tsconfig.json'}
+            allowed = (name in {'frontend/.gitignore', 'frontend/.vercelignore', 'frontend/index.html', 'frontend/package.json',
+                                'frontend/package-lock.json', 'frontend/tsconfig.json', 'frontend/vercel.json',
+                                'frontend/vite.public.config.ts', 'frontend/scripts/check-public-demo.mjs'}
+                       or name in demo_hashes
                        or (path.parts[1:2] == ('src',) and path.suffix in {'.ts', '.tsx', '.css'}))
         if not allowed: failures.append((name, 'outside reviewed source/docs publication scope'))
         if (path.suffix.lower() in BLOCKED_SUFFIXES or
@@ -66,6 +89,8 @@ def main():
             failures.append((name, 'protected data/credential/binary path'))
         content = git('show', prefix + name)
         count += 1; total += len(content)
+        if name in demo_hashes and hashlib.sha256(content).hexdigest() != demo_hashes[name]:
+            failures.append((name, 'public demo content differs from reviewed asset hash'))
         if len(content) > MAX_FILE: failures.append((name, 'exceeds 1 MiB review ceiling'))
         if b'\0' in content: failures.append((name, 'binary content')); continue
         try: text = content.decode('utf-8-sig')

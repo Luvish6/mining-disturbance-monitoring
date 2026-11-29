@@ -207,3 +207,8 @@ Open `http://127.0.0.1:5188/#explorer-upload`, or choose **Analyse Your Own Imag
 - **Advanced:** inspect the existing named multi-sensor GeoTIFF contract, then open the full weighted Studio. Location lookup opens approved cached windows only; unsupported areas produce no acquisition or inference. All detailed requirements are in **Advanced Settings**.
 
 Uploads are bounded8MB (pair files7.9MBcombined), previews<=4megapixels, georeferenced inputs<=256×256pixels inside approved development coverage. Geographic headers are checked before pixels; TEST and unknown areas remain blocked. The server is numeric loopback/same-origin only, processes files in memory and never adds them to a dataset or sends them to a cloud. **Clear session** removes client previews and its temporary server result; Studio offers **Forget this temporary upload**. At most two derived advanced/RGB results remain in process memory until cleared/evicted or the portal stops. File/date/registration edits withdraw stale results. No training, new imagery or operational alerts.
+
+
+### Public research demo build
+
+See [public-demo deployment and rights guide](docs/public-demo.md). Build using `npm --prefix frontend run build:public`; preview at port5202 with `npm --prefix frontend run preview:public`. The separate allowlisted static build excludes local imagery services, restricted datasets and models. The normal local research launch remains unchanged.
