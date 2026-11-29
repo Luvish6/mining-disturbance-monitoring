@@ -1,0 +1,32 @@
+{
+  "license": "cc-by-4.0",
+  "task_categories": [
+    "image-segmentation"
+  ],
+  "language": [
+    "en"
+  ],
+  "pretty_name": "MineChange-India: A Multi-Sensor Weakly Annotated Dataset for Mining-Related Land Disturbance Research",
+  "tags": [
+    "geospatial",
+    "multispectral",
+    "weak-supervision",
+    "sentinel-1",
+    "sentinel-2"
+  ],
+  "configs": [
+    {
+      "config_name": "default",
+      "data_files": [
+        {
+          "split": "train",
+          "path": "splits/train.jsonl"
+        },
+        {
+          "split": "validation",
+          "path": "splits/validation.jsonl"
+        }
+      ]
+    }
+  ]
+}

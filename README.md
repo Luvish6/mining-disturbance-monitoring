@@ -214,3 +214,8 @@ Uploads are bounded8MB (pair files7.9MBcombined), previews<=4megapixels, georefe
 Live: **https://minemind-research-demo.vercel.app** — archived exploratory results, not operational alerts.
 
 See [public-demo deployment and rights guide](docs/public-demo.md). Build using `npm --prefix frontend run build:public`; preview at port5202 with `npm --prefix frontend run preview:public`. The separate allowlisted static build excludes local imagery services, restricted datasets and models. The normal local research launch remains unchanged.
+
+
+### MineChange-India dataset release candidate
+
+The [public dataset preparation record](docs/reports/public-dataset-release/README.md) documents the locally prepared 82-patch open-source subset, checksums, offline loader and Zenodo/Hugging Face/Kaggle metadata. It excludes restricted assets and TEST. Weak annotations are not verified mining ground truth; incomplete legacy scene IDs remain disclosed. The ZIP is local and ignored, not uploaded.

@@ -1,0 +1,46 @@
+source_slot,release_role,release_index,source,units,valid_cells,native_support,note
+before_VV,predictor,0,sentinel,dB,83968,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,seasonal radar composite or signed AFTER-minus-BEFORE dB
+before_VH,predictor,1,sentinel,dB,83968,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,seasonal radar composite or signed AFTER-minus-BEFORE dB
+before_B2,predictor,2,sentinel,surface reflectance,83825,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,inherited composite scaling; no additional normalization
+before_B3,predictor,3,sentinel,surface reflectance,83825,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,inherited composite scaling; no additional normalization
+before_B4,predictor,4,sentinel,surface reflectance,83825,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,inherited composite scaling; no additional normalization
+before_NDVI,predictor,5,sentinel,unitless,83825,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,inherited spectral index or signed difference; raw NIR/SWIR not supplied
+before_BSI,predictor,6,sentinel,unitless,83825,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,inherited spectral index or signed difference; raw NIR/SWIR not supplied
+before_NDWI,predictor,7,sentinel,unitless,83825,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,inherited spectral index or signed difference; raw NIR/SWIR not supplied
+after_VV,predictor,8,sentinel,dB,83968,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,seasonal radar composite or signed AFTER-minus-BEFORE dB
+after_VH,predictor,9,sentinel,dB,83968,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,seasonal radar composite or signed AFTER-minus-BEFORE dB
+after_B2,predictor,10,sentinel,surface reflectance,83839,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,inherited composite scaling; no additional normalization
+after_B3,predictor,11,sentinel,surface reflectance,83839,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,inherited composite scaling; no additional normalization
+after_B4,predictor,12,sentinel,surface reflectance,83839,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,inherited composite scaling; no additional normalization
+after_NDVI,predictor,13,sentinel,unitless,83839,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,inherited spectral index or signed difference; raw NIR/SWIR not supplied
+after_BSI,predictor,14,sentinel,unitless,83839,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,inherited spectral index or signed difference; raw NIR/SWIR not supplied
+after_NDWI,predictor,15,sentinel,unitless,83839,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,inherited spectral index or signed difference; raw NIR/SWIR not supplied
+dVV,predictor,16,sentinel,dB,83968,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,seasonal radar composite or signed AFTER-minus-BEFORE dB
+dVH,predictor,17,sentinel,dB,83968,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,seasonal radar composite or signed AFTER-minus-BEFORE dB
+dNDVI,predictor,18,sentinel,unitless,83807,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,inherited spectral index or signed difference; raw NIR/SWIR not supplied
+dBSI,predictor,19,sentinel,unitless,83807,S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m,inherited spectral index or signed difference; raw NIR/SWIR not supplied
+slope,predictor,20,srtm,degrees,83968,30m; February2000,terrain context; not current disturbance
+elevation,predictor,21,srtm,m,83968,30m; February2000,terrain context; not current disturbance
+land_cover,predictor,22,worldcover,categorical code,83968,10m;2021,2021 historical class; not independently verified current land cover
+rainfall,predictor,23,chirps,mm,83968,0.05degree; daily seasonal totals,AFTER seasonal total minus BEFORE seasonal total; coarse context
+surface_water,predictor,24,jrc,percent,246,30m;1984-2021 occurrence,historical water occurrence; masked missing outside valid support
+fire_history,excluded,,withheld,binary flag,,not released,entirely missing; no fire absence inferred
+roads,excluded,,withheld,unitless,,not released,entirely missing; OSM/other source not released
+geology,excluded,,withheld,unitless,,not released,entirely missing legacy context
+mining_context,excluded,,withheld,unitless,,not released,entirely missing legacy context
+before_crops,predictor,25,dw,probability0-1,83968,10m; paired seasonal probability medians,"model-derived seasonal context, not reference truth"
+before_built,predictor,26,dw,probability0-1,83968,10m; paired seasonal probability medians,"model-derived seasonal context, not reference truth"
+before_water,predictor,27,dw,probability0-1,83968,10m; paired seasonal probability medians,"model-derived seasonal context, not reference truth"
+before_bare,predictor,28,dw,probability0-1,83968,10m; paired seasonal probability medians,"model-derived seasonal context, not reference truth"
+before_dw_count,quality,,dw,count,,10m; paired seasonal probability medians,"model-derived seasonal context, not reference truth"
+after_crops,predictor,29,dw,probability0-1,83968,10m; paired seasonal probability medians,"model-derived seasonal context, not reference truth"
+after_built,predictor,30,dw,probability0-1,83968,10m; paired seasonal probability medians,"model-derived seasonal context, not reference truth"
+after_water,predictor,31,dw,probability0-1,83968,10m; paired seasonal probability medians,"model-derived seasonal context, not reference truth"
+after_bare,predictor,32,dw,probability0-1,83968,10m; paired seasonal probability medians,"model-derived seasonal context, not reference truth"
+after_dw_count,quality,,dw,count,,10m; paired seasonal probability medians,"model-derived seasonal context, not reference truth"
+burn_before,excluded,,withheld,binary flag,,not released,entirely missing; no observed unburned classification
+burn_after,excluded,,withheld,binary flag,,not released,entirely missing; preserved only as missing annotation dependency
+fire_before_count,quality,,modis,observation count,,500m; monthly. Burn flags unavailable here; counts only,0 counts are not evidence of no fire; burn flags missing
+fire_after_count,quality,,modis,observation count,,500m; monthly. Burn flags unavailable here; counts only,0 counts are not evidence of no fire; burn flags missing
+ngdr_lithology_code,excluded,,withheld,unitless,,not released,NGDR redistribution unresolved
+ngdr_lease_presence,excluded,,withheld,unitless,,not released,NGDR redistribution unresolved

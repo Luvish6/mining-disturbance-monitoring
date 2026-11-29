@@ -1,0 +1,16 @@
+{
+  "crc_pass": true,
+  "extraction_pass": true,
+  "checksums_verified": 515,
+  "patches_loaded": 82,
+  "georeferencing_pass": true,
+  "spatial_split_pass": true,
+  "test_payloads_included": false,
+  "restricted_layers_included": false,
+  "weak_labels_unmodified": true,
+  "zip_path": "outputs/public_dataset/MineChange-India-v1.0/MineChange-India-v1.0.zip",
+  "zip_bytes": 20406381,
+  "zip_sha256": "a36e3128fb356d76b4d5131e8d2546cab953dac0349991a4396722d2ae79e3b8",
+  "private_files_unchanged": 661,
+  "upload_performed": false
+}

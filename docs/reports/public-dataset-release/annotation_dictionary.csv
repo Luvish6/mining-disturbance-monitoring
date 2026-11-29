@@ -1,0 +1,25 @@
+name,role,valid_cells,note
+follow_B4,ANNOTATION_ONLY_NOT_PREDICTOR,83832,Retrospective or auxiliary weak-label input; missing is not zero
+follow_B3,ANNOTATION_ONLY_NOT_PREDICTOR,83832,Retrospective or auxiliary weak-label input; missing is not zero
+follow_B2,ANNOTATION_ONLY_NOT_PREDICTOR,83832,Retrospective or auxiliary weak-label input; missing is not zero
+follow_NDVI,ANNOTATION_ONLY_NOT_PREDICTOR,83832,Retrospective or auxiliary weak-label input; missing is not zero
+follow_BSI,ANNOTATION_ONLY_NOT_PREDICTOR,83832,Retrospective or auxiliary weak-label input; missing is not zero
+follow_NDWI,ANNOTATION_ONLY_NOT_PREDICTOR,83832,Retrospective or auxiliary weak-label input; missing is not zero
+follow_count,ANNOTATION_ONLY_NOT_PREDICTOR,83968,Retrospective or auxiliary weak-label input; missing is not zero
+temporal_persistence,ANNOTATION_ONLY_NOT_PREDICTOR,81784,Retrospective or auxiliary weak-label input; missing is not zero
+before_early_NDVI,ANNOTATION_ONLY_NOT_PREDICTOR,2048,Retrospective or auxiliary weak-label input; missing is not zero
+before_early_BSI,ANNOTATION_ONLY_NOT_PREDICTOR,2048,Retrospective or auxiliary weak-label input; missing is not zero
+before_early_count,ANNOTATION_ONLY_NOT_PREDICTOR,2048,Retrospective or auxiliary weak-label input; missing is not zero
+before_late_NDVI,ANNOTATION_ONLY_NOT_PREDICTOR,2048,Retrospective or auxiliary weak-label input; missing is not zero
+before_late_BSI,ANNOTATION_ONLY_NOT_PREDICTOR,2048,Retrospective or auxiliary weak-label input; missing is not zero
+before_late_count,ANNOTATION_ONLY_NOT_PREDICTOR,2048,Retrospective or auxiliary weak-label input; missing is not zero
+after_early_NDVI,ANNOTATION_ONLY_NOT_PREDICTOR,2048,Retrospective or auxiliary weak-label input; missing is not zero
+after_early_BSI,ANNOTATION_ONLY_NOT_PREDICTOR,2048,Retrospective or auxiliary weak-label input; missing is not zero
+after_early_count,ANNOTATION_ONLY_NOT_PREDICTOR,2048,Retrospective or auxiliary weak-label input; missing is not zero
+after_late_NDVI,ANNOTATION_ONLY_NOT_PREDICTOR,2047,Retrospective or auxiliary weak-label input; missing is not zero
+after_late_BSI,ANNOTATION_ONLY_NOT_PREDICTOR,2047,Retrospective or auxiliary weak-label input; missing is not zero
+after_late_count,ANNOTATION_ONLY_NOT_PREDICTOR,2048,Retrospective or auxiliary weak-label input; missing is not zero
+follow_built,ANNOTATION_ONLY_NOT_PREDICTOR,2048,Retrospective or auxiliary weak-label input; missing is not zero
+follow_crops,ANNOTATION_ONLY_NOT_PREDICTOR,2048,Retrospective or auxiliary weak-label input; missing is not zero
+follow_dw_count,ANNOTATION_ONLY_NOT_PREDICTOR,2048,Retrospective or auxiliary weak-label input; missing is not zero
+burn_after,ANNOTATION_ONLY_NOT_PREDICTOR,0,Retrospective or auxiliary weak-label input; missing is not zero

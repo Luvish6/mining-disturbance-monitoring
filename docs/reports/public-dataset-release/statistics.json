@@ -1,0 +1,138 @@
+{
+  "patches": 82,
+  "patches_by_split": {
+    "validation": 12,
+    "train": 70
+  },
+  "groups_by_split": {
+    "validation": 3,
+    "train": 17
+  },
+  "predictor_features": 33,
+  "quality_fields": [
+    "before_optical_count",
+    "after_optical_count",
+    "before_sar_count",
+    "after_sar_count",
+    "before_dw_count",
+    "after_dw_count",
+    "fire_before_count",
+    "fire_after_count"
+  ],
+  "annotation_only_slots": 24,
+  "populated_annotation_slots": 23,
+  "source_feature_slots": 45,
+  "preserved_source_populated_slots": 37,
+  "excluded_original_fields": {
+    "ngdr_lithology_code": "NGDR redistribution unresolved",
+    "ngdr_lease_presence": "NGDR redistribution unresolved",
+    "fire_history": "entirely missing; no fire absence inferred",
+    "roads": "entirely missing; OSM/other source not released",
+    "geology": "entirely missing legacy context",
+    "mining_context": "entirely missing legacy context",
+    "burn_before": "entirely missing; no observed unburned classification",
+    "burn_after": "entirely missing; preserved only as missing annotation dependency"
+  },
+  "pixel_cells": 83968,
+  "footprint_area_ha": 7557.12,
+  "class_counts": {
+    "validation": {
+      "0": 3057,
+      "1": 84,
+      "2": 0,
+      "3": 0,
+      "4": 95,
+      "255": 9052
+    },
+    "train": {
+      "0": 20777,
+      "1": 84,
+      "2": 1,
+      "3": 0,
+      "4": 588,
+      "255": 50230
+    }
+  },
+  "class_group_support": {
+    "validation": {
+      "0": 3,
+      "255": 3,
+      "4": 3,
+      "1": 2
+    },
+    "train": {
+      "0": 17,
+      "4": 15,
+      "255": 17,
+      "1": 10,
+      "2": 1
+    }
+  },
+  "feature_valid_cells": {
+    "before_VV": 83968,
+    "before_VH": 83968,
+    "before_B2": 83825,
+    "before_B3": 83825,
+    "before_B4": 83825,
+    "before_NDVI": 83825,
+    "before_BSI": 83825,
+    "before_NDWI": 83825,
+    "after_VV": 83968,
+    "after_VH": 83968,
+    "after_B2": 83839,
+    "after_B3": 83839,
+    "after_B4": 83839,
+    "after_NDVI": 83839,
+    "after_BSI": 83839,
+    "after_NDWI": 83839,
+    "dVV": 83968,
+    "dVH": 83968,
+    "dNDVI": 83807,
+    "dBSI": 83807,
+    "slope": 83968,
+    "elevation": 83968,
+    "land_cover": 83968,
+    "rainfall": 83968,
+    "surface_water": 246,
+    "before_crops": 83968,
+    "before_built": 83968,
+    "before_water": 83968,
+    "before_bare": 83968,
+    "after_crops": 83968,
+    "after_built": 83968,
+    "after_water": 83968,
+    "after_bare": 83968
+  },
+  "annotation_valid_cells": {
+    "follow_B4": 83832,
+    "follow_B3": 83832,
+    "follow_B2": 83832,
+    "follow_NDVI": 83832,
+    "follow_BSI": 83832,
+    "follow_NDWI": 83832,
+    "follow_count": 83968,
+    "temporal_persistence": 81784,
+    "before_early_NDVI": 2048,
+    "before_early_BSI": 2048,
+    "before_early_count": 2048,
+    "before_late_NDVI": 2048,
+    "before_late_BSI": 2048,
+    "before_late_count": 2048,
+    "after_early_NDVI": 2048,
+    "after_early_BSI": 2048,
+    "after_early_count": 2048,
+    "after_late_NDVI": 2047,
+    "after_late_BSI": 2047,
+    "after_late_count": 2048,
+    "follow_built": 2048,
+    "follow_crops": 2048,
+    "follow_dw_count": 2048,
+    "burn_after": 0
+  },
+  "provenance_status_counts": {
+    "INCOMPLETE_LEGACY_ORIGINAL_IDS": 80,
+    "EXACT_CACHED_EXPORT_METADATA": 2
+  },
+  "verified_mining_labels": 0,
+  "operational_alerts": 0
+}

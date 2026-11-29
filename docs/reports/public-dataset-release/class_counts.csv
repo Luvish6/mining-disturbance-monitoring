@@ -1,0 +1,13 @@
+split,class_id,weak_pixels
+validation,0,3057
+validation,1,84
+validation,2,0
+validation,3,0
+validation,4,95
+validation,255,9052
+train,0,20777
+train,1,84
+train,2,1
+train,3,0
+train,4,588
+train,255,50230

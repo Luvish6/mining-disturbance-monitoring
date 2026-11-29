@@ -1,0 +1,107 @@
+{
+  "checked_on": "2026-11-29",
+  "sources": {
+    "sentinel": {
+      "collections": [
+        "COPERNICUS/S1_GRD",
+        "COPERNICUS/S2_SR_HARMONIZED"
+      ],
+      "license": "Copernicus Sentinel legal notice",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "native": "S1 GRD spacing10m/effective resolution not certified; S2 optical10/20m",
+      "attribution": "Contains modified Copernicus Sentinel data 2023-2026"
+    },
+    "srtm": {
+      "collections": [
+        "USGS/SRTMGL1_003"
+      ],
+      "license": "NASA/USGS public-domain data / JPL use policy",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/USGS_SRTMGL1_003",
+      "native": "30m; February2000",
+      "attribution": "NASA/USGS/JPL SRTM GL1 v3; doi:10.5067/MEaSUREs/SRTM/SRTMGL1.003"
+    },
+    "worldcover": {
+      "collections": [
+        "ESA/WorldCover/v200/2021"
+      ],
+      "license": "CC-BY-4.0",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/ESA_WorldCover_v200",
+      "native": "10m;2021",
+      "attribution": "ESA WorldCover project2021 v200; doi:10.5281/zenodo.7254221"
+    },
+    "chirps": {
+      "collections": [
+        "UCSB-CHG/CHIRPS/DAILY"
+      ],
+      "license": "public domain; copyright waived",
+      "url": "https://chc.ucsb.edu/data/chirps",
+      "native": "0.05degree; daily seasonal totals",
+      "attribution": "Climate Hazards Center, CHIRPS v2; Funk et al.2015 doi:10.1038/sdata.2015.66"
+    },
+    "jrc": {
+      "collections": [
+        "JRC/GSW1_4/GlobalSurfaceWater"
+      ],
+      "license": "Copernicus free use with acknowledgment",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/JRC_GSW1_4_GlobalSurfaceWater",
+      "native": "30m;1984-2021 occurrence",
+      "attribution": "Source: EC JRC/Google; Pekel et al.2016 doi:10.1038/nature20584"
+    },
+    "dw": {
+      "collections": [
+        "GOOGLE/DYNAMICWORLD/V1"
+      ],
+      "license": "CC-BY-4.0",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1",
+      "native": "10m; paired seasonal probability medians",
+      "attribution": "This dataset is produced for the Dynamic World Project by Google in partnership with National Geographic Society and the World Resources Institute. Contains modified Copernicus Sentinel data. Brown et al.2022 doi:10.1038/s41597-022-01307-4"
+    },
+    "modis": {
+      "collections": [
+        "MODIS/061/MCD64A1"
+      ],
+      "license": "NASA LP DAAC unrestricted use/sale/redistribution",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MCD64A1",
+      "native": "500m; monthly. Burn flags unavailable here; counts only",
+      "attribution": "NASA LP DAAC MCD64A1.061; doi:10.5067/MODIS/MCD64A1.061"
+    }
+  },
+  "eligible_patches": 82,
+  "source_identity_interpretation": "80legacy patches have incomplete original scene IDs; source family, windows, producer lineage and bytes are established. These gaps limit scientific reproducibility, not the cited open redistribution grants. No original-ID certification invented.",
+  "excluded": {
+    "ngdr_lithology_code": "NGDR redistribution unresolved",
+    "ngdr_lease_presence": "NGDR redistribution unresolved",
+    "fire_history": "entirely missing; no fire absence inferred",
+    "roads": "entirely missing; OSM/other source not released",
+    "geology": "entirely missing legacy context",
+    "mining_context": "entirely missing legacy context",
+    "burn_before": "entirely missing; no observed unburned classification",
+    "burn_after": "entirely missing; preserved only as missing annotation dependency"
+  },
+  "excluded_products": [
+    "NGDR",
+    "CoRE/IndiaSATv4",
+    "Bhuvan numeric layers",
+    "NRSC/Planet and derivatives",
+    "Maus-derived/static mining labels",
+    "reviewer identities/decisions",
+    "sealed TEST",
+    "checkpoints"
+  ],
+  "label_dependencies": [
+    {
+      "source": "src/phase25/multiclass.py",
+      "sha256": "e62fcc42aea52f7f894b4717f2f9229eb1cc0c12d0b92fc06a376cb57a477f8e",
+      "function": "evidence",
+      "status": "OPEN_SOURCE_INPUTS_ONLY_NO_NGDR_OR_LICENSED_IMAGERY"
+    },
+    {
+      "source": "src/phase25/competing_classes.py",
+      "sha256": "0faa4242ca6cf7b4643946dd9c8d6a3570a713c2ffb9344fab7d371ebc3a14f0",
+      "function": "competing_evidence",
+      "status": "OPEN_SOURCE_INPUTS_ONLY_NO_NGDR_OR_LICENSED_IMAGERY"
+    }
+  ],
+  "annotation_attribution": "Copied unchanged; S1/S2, Dynamic World and WorldCover for supplement; missing MODIS burns yield no fire evidence. No excluded-source derivatives retained.",
+  "upload_authorized": false
+}
