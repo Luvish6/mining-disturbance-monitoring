@@ -1,9 +1,6 @@
 import {useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {BarChart3, ChevronDown, CircleHelp, ClipboardCheck, FileText, Grid2X2, Layers, MapPin, Menu, Route, Search} from 'lucide-react';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
 import './style.css';
 import {Explorer} from './explorer';
 import {River} from './river';
@@ -11,11 +8,12 @@ import {PlanetReview} from './planet';
 import {Analytics, Evidence, ResearchKPIs, RiverExposure} from './research';
 import {GeoMap} from './geomap';
 import {IndiaDiscovery, ScopeSwitch} from './india';
+import './refinement.css';
 
 type Tile = {id: string; valid: number; total: number};
 type Data = {area: number; seasons: Record<string, Record<string, number>>; tiles: Tile[]; stations: number};
 const nav = [
-  ['Overview', Grid2X2], ['Explorer', Layers], ['Rivers', Route],
+  ['Overview', Grid2X2], ['Satellite', Layers], ['Rivers', Route],
   ['Review', ClipboardCheck], ['Analytics', BarChart3], ['Evidence', FileText],
 ] as const;
 const districts = ['East Jaintia Hills', 'West Jaintia Hills'] as const;
@@ -43,6 +41,9 @@ function App() {
     addEventListener('hashchange', route);
     return () => removeEventListener('hashchange', route);
   }, []);
+  useEffect(() => {
+    if (!hash.includes("methodology")) window.scrollTo(0, 0);
+  }, [hash]);
   const [data, setData] = useState<Data>();
   const [district, setDistrict] = useState('All districts');
   const [season, setSeason] = useState('2023-24');
@@ -59,21 +60,21 @@ function App() {
     (district === 'All districts' || region(tile) === district) &&
     (tile.id + ' ' + region(tile)).toLowerCase().includes(query.trim().toLowerCase()));
   const inventory = data?.seasons[season];
-  return <div className="app">
-    <header className="global"><div className="brand"><b>{(page===0 && !meghalaya) || indianWorkspace ? 'INDIA' : 'MEGHALAYA'}</b><small>Mining &amp; River Intelligence Portal</small></div>
+  return <div className="app"><a className="skip-content" href="#main-content" onClick={e=>{e.preventDefault();document.querySelector<HTMLElement>("main")?.focus();}}>Skip to workspace</a>
+    <header className="global"><a className="brand" href="#overview" aria-label="MineMind home"><b>MineMind<span className="brand-region">{(page===0 && !meghalaya) || indianWorkspace ? 'INDIA' : 'MEGHALAYA'}</span></b><small>Land disturbance &amp; river research</small></a>
       {page===0 && meghalaya && <><label className="control"><MapPin size={16}/><select aria-label="Study area" value={district} onChange={e => setDistrict(e.target.value)}>
         <option value="All districts">Jaintia Hills, Meghalaya</option>{districts.map(name => <option key={name}>{name}</option>)}
       </select></label>
       <label className="control search"><Search size={17}/><input aria-label="Filter district or tile" placeholder="Find a district or tile" value={query} onChange={e => setQuery(e.target.value)}/></label></>}
-      <span className="workspace">Research workspace</span><span className="source">{data ? 'Sources indexed' : 'Local receipts unavailable'}</span>
-      <a className="method" onClick={event=>{if(analytics||evidence||exposure)return;if(rivers||review){event.preventDefault();const details=document.querySelector<HTMLDetailsElement>(review?"#review-methodology":"#river-methodology");if(details){details.open=true;details.scrollIntoView();details.querySelector("summary")?.focus();}}}} href={analytics||evidence||exposure?"#evidence":explorer?"#explorer-methodology":rivers?"#river-methodology":review?"#review-methodology":"#methodology"}><CircleHelp size={16}/> Methodology</a><span className="badge neutral">Research preview</span>
+      <a className="workspace studio-shortcut" href="#explorer-studio">Open investigation studio <span aria-hidden="true">↗</span></a><span className="source">{data ? 'Sources indexed' : 'Local receipts unavailable'}</span>
+      <a className="method" onClick={event=>{if(hash.startsWith("#explorer-studio")){event.preventDefault();const details=document.querySelector<HTMLDetailsElement>(".source-details");if(details){details.open=true;details.scrollIntoView();details.querySelector("summary")?.focus();}return;}if(analytics||evidence||exposure)return;if(rivers||review){event.preventDefault();const details=document.querySelector<HTMLDetailsElement>(review?"#review-methodology":"#river-methodology");if(details){details.open=true;details.scrollIntoView();details.querySelector("summary")?.focus();}}}} href={analytics||evidence||exposure?"#evidence":explorer?"#explorer-methodology":rivers?"#river-methodology":review?"#review-methodology":"#methodology"}><CircleHelp size={16}/> Methodology</a><span className="badge neutral">Research preview</span>
     </header>
     <nav className={'rail'+(drawer ? ' expanded' : '')} aria-label="Workspace">
       {nav.map(([name, Icon], index) =>
         <a key={name} href={["#overview","#explorer","#rivers","#review","#analytics","#evidence"][index]} aria-current={index===page?"page":undefined} title={name}><Icon size={20}/><span>{name}</span></a>)}
       <button className="nav-menu" onClick={() => setDrawer(!drawer)} aria-label="Toggle navigation" aria-expanded={drawer}><Menu size={19}/></button>
     </nav>
-    <main id={["overview","explorer","rivers","review","analytics","evidence"][page]}>{analytics ? <Analytics/> : evidence ? <Evidence/> : exposure ? <RiverExposure/> : explorer ? <Explorer key={hash} hash={hash}/> : rivers ? <River key={hash} pilotView={hash==="#rivers-leshka"} brahmaniView={hash==="#rivers-brahmani"}/> : review ? <PlanetReview/> : !meghalaya ? <IndiaDiscovery/> : <>
+    <main tabIndex={-1} id={["overview","explorer","rivers","review","analytics","evidence"][page]}>{analytics ? <Analytics/> : evidence ? <Evidence/> : exposure ? <RiverExposure/> : explorer ? <Explorer key={hash} hash={hash}/> : rivers ? <River key={hash} pilotView={hash==="#rivers-leshka"} brahmaniView={hash==="#rivers-brahmani"}/> : review ? <PlanetReview/> : !meghalaya ? <IndiaDiscovery/> : <>
       <div className="toolbar"><Grid2X2 size={18}/><b>Overview</b><ScopeSwitch scope="meghalaya"/>
         <label className="season"><select aria-label="Inventory window" value={season} onChange={e => setSeason(e.target.value)}>
           <option value="2023-24">Nov 2023 — Mar 2024</option><option value="2024-25">Nov 2024 — Mar 2025</option>
