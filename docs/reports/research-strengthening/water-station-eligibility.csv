@@ -1,0 +1,17 @@
+station,longitude,latitude,parameter,unit,matched_station_rows,numeric_rows,missing_rows,actual_year,study_period_rows,same_date_satellite_pairs,association,status,pH_is_not_NDTI
+Lukha-Khaddum-4315,92.422355,25.224359,Potential of Hydrogen (pH),dimensionless,10,10,0,2021,0,0,,OUT_OF_STUDY_PERIOD,True
+Lukha-Khaddum-4315,92.422355,25.224359,Dissolved oxygen (mg/L),mg/L,10,10,0,2021,0,0,,OUT_OF_STUDY_PERIOD,True
+Lukha-Khaddum-4315,92.422355,25.224359,Sulphate (mg/L),mg/L,10,0,10,2021,0,0,,OUT_OF_STUDY_PERIOD,True
+Lukha-Khaddum-4315,92.422355,25.224359,Total Dissolved Solids (mg/L),mg/L,10,0,10,2021,0,0,,OUT_OF_STUDY_PERIOD,True
+Lukha-Sunapur-3376,92.361445,25.108633,Potential of Hydrogen (pH),dimensionless,10,10,0,2021,0,0,,OUT_OF_STUDY_PERIOD,True
+Lukha-Sunapur-3376,92.361445,25.108633,Dissolved oxygen (mg/L),mg/L,10,10,0,2021,0,0,,OUT_OF_STUDY_PERIOD,True
+Lukha-Sunapur-3376,92.361445,25.108633,Sulphate (mg/L),mg/L,10,0,10,2021,0,0,,OUT_OF_STUDY_PERIOD,True
+Lukha-Sunapur-3376,92.361445,25.108633,Total Dissolved Solids (mg/L),mg/L,10,0,10,2021,0,0,,OUT_OF_STUDY_PERIOD,True
+Myntdu-Mihmyntdu-4316,92.204576,25.434337,Potential of Hydrogen (pH),dimensionless,10,10,0,2021,0,0,,OUT_OF_STUDY_PERIOD,True
+Myntdu-Mihmyntdu-4316,92.204576,25.434337,Dissolved oxygen (mg/L),mg/L,10,10,0,2021,0,0,,OUT_OF_STUDY_PERIOD,True
+Myntdu-Mihmyntdu-4316,92.204576,25.434337,Sulphate (mg/L),mg/L,10,0,10,2021,0,0,,OUT_OF_STUDY_PERIOD,True
+Myntdu-Mihmyntdu-4316,92.204576,25.434337,Total Dissolved Solids (mg/L),mg/L,10,0,10,2021,0,0,,OUT_OF_STUDY_PERIOD,True
+Myntdu-Leshka-3379,92.19829,25.268735,Potential of Hydrogen (pH),dimensionless,10,10,0,2021,0,0,,OUT_OF_STUDY_PERIOD,True
+Myntdu-Leshka-3379,92.19829,25.268735,Dissolved oxygen (mg/L),mg/L,10,10,0,2021,0,0,,OUT_OF_STUDY_PERIOD,True
+Myntdu-Leshka-3379,92.19829,25.268735,Sulphate (mg/L),mg/L,10,0,10,2021,0,0,,OUT_OF_STUDY_PERIOD,True
+Myntdu-Leshka-3379,92.19829,25.268735,Total Dissolved Solids (mg/L),mg/L,10,0,10,2021,0,0,,OUT_OF_STUDY_PERIOD,True

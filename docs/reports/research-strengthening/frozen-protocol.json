@@ -1,0 +1,67 @@
+{
+  "version": "research-strengthening/1",
+  "baseline_commit": "fdeec2f02b4c27ea12c0442a48e0b378238edfb1",
+  "module_sha256": "36088191a3d99314943e70cb9d4cb9afe9316439a25d778b63b7bc402ee83b3a",
+  "train_statistics": {
+    "schema": "research-quality/1",
+    "groups": [
+      "83:557",
+      "83:561",
+      "83:563",
+      "84:558",
+      "85:565",
+      "86:555",
+      "86:561",
+      "87:557",
+      "87:563",
+      "87:564",
+      "88:556",
+      "88:558",
+      "88:563",
+      "88:567",
+      "89:557",
+      "91:556",
+      "91:558"
+    ],
+    "group_cap": 2048,
+    "q90": {
+      "optical": 60.0,
+      "sar": 11.0,
+      "dw": 46.0,
+      "follow": 95.0,
+      "seasonal_amplitude": 0.1672926515340805
+    },
+    "fit_split": "train",
+    "labels_used": false
+  },
+  "thresholds": [
+    40,
+    60,
+    80
+  ],
+  "primary_threshold": 60,
+  "minimum_cells": 4,
+  "minimum_coverage": 0.6,
+  "methods": [
+    "equal",
+    "physical",
+    "adaptive",
+    "agriculture",
+    "reliability",
+    "combined"
+  ],
+  "selection": "NO promotion on exposed VAL/external cohort; no accuracy labels; parameters fixed by physics and TRAIN statistics",
+  "geographic_evaluation": "Existing exposed cohorts only; no untouched compatible cohort cached",
+  "temporal": "Pair never reads follow-up values; retrospective explicitly separate",
+  "unknowns": [
+    "SAR layover/shadow: no look geometry/QA; slope alone not a correction",
+    "Rainfall/SAR soil moisture: no field measurements",
+    "IndiaSAT annual/future-correction lineage: diagnostic only",
+    "Subseason fluctuation is not demonstrated crop periodicity"
+  ],
+  "source_hashes": {
+    "outputs\\phase25\\datasets\\minechange-india-investigation-v3_1\\integrity.json": "2baf7e6dc3c6a8219170a83d1e6bd62910a50c2cbe81ca40f9d44f27757a1157",
+    "outputs\\phase25\\datasets\\known-mine-external-v1\\integrity-complete.json": "3f9c9105f3d8c43978a1517b07ad1f343c8359186579212b2ed852d578d2dc9e",
+    "outputs\\phase22b_maus_frozen\\split.json": "603bcaf9a2aa817dd42d7cdd7a09906c6f8bd80e3bba58da00f8cdf75baebb60"
+  }
+}

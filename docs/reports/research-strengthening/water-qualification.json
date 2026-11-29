@@ -1,0 +1,26 @@
+{
+  "cpcb_rows": 741,
+  "cpcb_actual_first_date": "2021-01-05 08:30:00",
+  "cpcb_actual_last_date": "2021-12-21 08:30:00",
+  "advertised_period": "2021-2025",
+  "target_station_rows": 40,
+  "study_period_rows": 0,
+  "cwc_rows": 1763,
+  "cwc_stations": [
+    "Balat"
+  ],
+  "cwc_rivers": [
+    "umngi"
+  ],
+  "cwc_date_range": [
+    "2021-01-01 09:00:00",
+    "2025-11-30 09:00:00"
+  ],
+  "eligible_discharge_stations": 0,
+  "association_sample_size": 0,
+  "correlation": null,
+  "reason": "CPCB actual dates only2021; CWC Balat/Umngi is a different river; Meghalaya satellite support insufficient",
+  "rights": "Portal Other(Open) is not a verified redistribution license; raw files private",
+  "sources_receipt_sha256": "77e26e6540ae6c62eb67436613e3ce883a805389b0b780af0a02001c741df927",
+  "station_geometry_sha256": "8efa14a2310f0cc43f059601d03da7091fb1c3740be95923a4ded0619d4ef883"
+}
