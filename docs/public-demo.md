@@ -2,7 +2,7 @@
 
 **Verified live:** https://minemind-research-demo.vercel.app (anonymous access, 2026-11-29).
 
-Deployment `dpl_DSURbWDZQipB3fmX8ujgvKYYwzvW` builds exact commit `07950b95f5d5e3e2c1349a6d5e483b2e5c5e8842` on `phase25-minechange-india`; production alias and all22asset hashes verified. Node22/Vite public build, default account resources, no paid add-ons or application Functions. Public release SHA256: `5c17df890b22e9550c8e450a5e30b293d281902c3f7762562b266c72b55a7e43`.
+Initial deployment `dpl_DSURbWDZQipB3fmX8ujgvKYYwzvW` builds exact commit `07950b95f5d5e3e2c1349a6d5e483b2e5c5e8842` on `phase25-minechange-india`; production alias and all22asset hashes verified. Node22/Vite public build, default account resources, no paid add-ons or application Functions. Public release SHA256: `5c17df890b22e9550c8e450a5e30b293d281902c3f7762562b266c72b55a7e43`.
 
 A separate static Vite mode preserves the local Python portal and frozen results. Public surfaces are archived research, never live operational alerts. Independent mining accuracy remains undefined; experimental attenuation is not promoted.
 
@@ -38,3 +38,10 @@ Archived adaptive/attenuation and SSL/model comparisons remain separate from ind
 ## Published Open Dataset section
 
 Overview and Evidence include an Open Dataset section linking directly to Zenodo v1.0 (10.5281/zenodo.24655531), its20,406,381byte ZIP and all-versions DOI10.5281/zenodo.24655530. It exposes only bibliographic metadata/statistics, not additional raster assets. Creators: Sanchit Vashisth and Luvish Ramchandani.82patches/70TRAIN/12VAL/33predictors/8QA/30m; weak annotations, incomplete original scene IDs, retrospective label limitations and unknown mining accuracy remain prominent. Existing pinned public-demo data/algorithms are unchanged.
+
+
+### Open Dataset production verification — 2026-11-29
+
+Current production: https://minemind-research-demo.vercel.app . Deployment `dpl_8FYsijnAY2MX1EtWU9yEcV79NZMt` is READY, production alias assigned without error, and builds exact pushed source commit `9ef792fa1a74475f87fdd38f8485daa2b2410791`. Existing default free-tier build settings/root/public allowlist were reused; no paid resources added. This documentation-only follow-up does not change deployed application source.
+
+Anonymous live JS/CSS SHA-256 values match the tested local production build. Overview and Evidence passed at1440px/390px: correct82/70/12/33/8/30m statistics, both creators/citation, version/concept DOIs and ZIP URL, no horizontal overflow or console exceptions. Version/concept DOI landing pages,20,406,381byte ZIP and DOI badge returned HTTP200; ZIP SHA-256/MD5/515internalchecksums match the unchanged original.20frontendtests/17Python tests pass; public build/TypeScript and staged publication audits pass. IEEE manuscript compiled twice; its availability/bibliography page was rendered and visually checked. Private evidence/screenshots/PDF: `outputs/phase25/qa/zenodo-publication-v1/`. The Zenodo draft-description/embedded-citation caveat is documented in [published dataset verification](reports/public-dataset-release/published.md).
