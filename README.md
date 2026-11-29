@@ -190,3 +190,20 @@ A short reproducible walkthrough: select development patch `mci25c2_87_556_r0_c0
 ## Final automated scientific evaluation
 
 [Final automated validation report](docs/reports/automated-external-validation/README.md) and eligibility/results tables close the evaluation. No compatible independent labels were established for the frozen Indian mining-change method:accuracy remains undefined,mining attribution unvalidated. Historical footprint co-location,NRSC signal coverage,temporal/cross-sensor consistency and river contrasts are separate descriptive outcomes. Published expert references were screened; incompatible RGB performance stays separate. Original student reviews and73blank rows remain optional history. No new student annotation,reviewer assignment or development phase is required. Verify saved results with `python -B -m scripts.automated_reference_validation --verify`;do not rerun completed scoring sweeps.
+
+## Analyse your own imagery — private local workspace
+
+Use the existing Python portal (Vite alone cannot process local uploads):
+
+```powershell
+npm --prefix frontend run build
+& ..\.venv\Scripts\python.exe -B -m scripts.phase8_planet_portal --without-planet --port 5188
+```
+
+Open `http://127.0.0.1:5188/#explorer-upload`, or choose **Analyse Your Own Imagery** on Overview. Drag and drop files, confirm private-use rights/no TEST content, and inspect locally:
+
+- **Single image:** JPG/PNG/display-ready TIFF preview. Ordinary RGB has no compatible static mining model; the static research U-Net requires green/red/NIR reflectance. No single image is passed to a paired model.
+- **Before & after:** ordinary display files can be compared visually. Automatic RGB screening requires two native uint8 RGB GeoTIFFs with identical approved CRS/grid/resolution/extent, ordered dates and confirmed registration. It reuses the hash-verified 100-tree RGB RF, signed after-minus-before R/G/B and frozen cutoff0.65. Results are experimental disturbance votes, not validated Indian mining inference or calibrated probabilities. Invalid/unknown alignment remains preview-only; no automatic warping or spectral fabrication.
+- **Advanced:** inspect the existing named multi-sensor GeoTIFF contract, then open the full weighted Studio. Location lookup opens approved cached windows only; unsupported areas produce no acquisition or inference. All detailed requirements are in **Advanced Settings**.
+
+Uploads are bounded8MB (pair files7.9MBcombined), previews<=4megapixels, georeferenced inputs<=256×256pixels inside approved development coverage. Geographic headers are checked before pixels; TEST and unknown areas remain blocked. The server is numeric loopback/same-origin only, processes files in memory and never adds them to a dataset or sends them to a cloud. **Clear session** removes client previews and its temporary server result; Studio offers **Forget this temporary upload**. At most two derived advanced/RGB results remain in process memory until cleared/evicted or the portal stops. File/date/registration edits withdraw stale results. No training, new imagery or operational alerts.

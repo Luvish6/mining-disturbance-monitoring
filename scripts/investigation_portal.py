@@ -109,14 +109,17 @@ def inspect_upload(root,raw):
   import base64
   for s in ['before','after']:
    x=np.stack([v[s+'_'+b] for b in ['R','G','B']],-1);valid=np.isfinite(x).all(-1);b=io.BytesIO();Image.fromarray(np.dstack([np.nan_to_num(x).astype('uint8'),valid.astype('uint8')*255])).save(b,format='PNG');images[s]='data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
+  from datetime import date
+  try:rgb_dates_valid=date.fromisoformat(tags.get('before_date',''))<date.fromisoformat(tags.get('after_date',''))
+  except ValueError:rgb_dates_valid=False
   path=root/RF
-  if path.exists() and sha(path)==RF_SHA:
+  if rgb_dates_valid and path.exists() and sha(path)==RF_SHA:
    model=pickle.loads(path.read_bytes());x=np.stack([v['after_'+b]-v['before_'+b] for b in ['R','G','B']],-1).reshape(-1,3);valid=np.isfinite(x).all(1);probs=np.full(len(x),np.nan)
    if model.n_features_in_!=3 or list(model.classes_)!=[0,1]:raise ValueError('Frozen RGB contract mismatch')
    probs[valid]=model.predict_proba(x[valid])[:,1];rgb_score=array(probs.reshape(shape_out))
  if not any(images.values()) and not modes:raise ValueError('No compatible registered feature stack or named native uint8 paired RGB. No bands fabricated.')
  if all(images.values()) and not rgb and tags.get('reflectance_units')!='0_1':images={'before':None,'after':None}
- data=dict(id='upload-'+__import__('hashlib').sha256(raw).hexdigest()[:16],split=approved[0]['split'],group=approved[0]['group_id'],crs=crs,affine=affine,shape=shape_out,bounds=list(bounds.bounds),images=images,modes=modes,context={},source_sha256=__import__('hashlib').sha256(raw).hexdigest(),source_kind='UPLOAD_UNVERIFIED_PRIVATE',bands=names,dates={s:tags.get(s+'_date','UNAVAILABLE') for s in ['before','after']},status='UNKNOWN',operational_alerts=0,rgb_probabilities=rgb_score,rgb_model_status='EXTERNAL_RGB_BENCHMARK_ONLY_NOT_VALIDATED_INDIA',unavailable='Missing channels/QA stay unavailable. RGB preview is not a multi-sensor mining result; fixed RGB cutoff0.65, no calibration.')
+ data=dict(id='upload-'+__import__('hashlib').sha256(raw).hexdigest()[:16],split=approved[0]['split'],group=approved[0]['group_id'],crs=crs,affine=affine,shape=shape_out,bounds=list(bounds.bounds),images=images,modes=modes,context={},source_sha256=__import__('hashlib').sha256(raw).hexdigest(),source_kind='UPLOAD_UNVERIFIED_PRIVATE',bands=names,dates={s:tags.get(s+'_date','UNAVAILABLE') for s in ['before','after']},status='UNKNOWN',operational_alerts=0,rgb_probabilities=rgb_score,rgb_model_status='EXTERNAL_RGB_BENCHMARK_ONLY_NOT_VALIDATED_INDIA',unavailable='Missing channels/QA stay unavailable. RGB preview is not a multi-sensor mining result; fixed RGB cutoff0.65, no calibration. Ordered acquisition dates required for RGB inference.')
  if len(UPLOADS)>=2:UPLOADS.pop(next(iter(UPLOADS)))
  UPLOADS[data['id']]=data
  return data

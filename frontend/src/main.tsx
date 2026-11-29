@@ -34,7 +34,7 @@ function App() {
   const evidence = hash.startsWith('#evidence');
   const exposure = hash === '#rivers-exposure';
   const meghalaya = hash === '#meghalaya';
-  const indianWorkspace = hash.startsWith('#explorer-minemind') || hash.startsWith('#explorer-studio') || hash === '#rivers-brahmani';
+  const indianWorkspace = hash.startsWith('#explorer-minemind') || hash.startsWith('#explorer-studio') || hash.startsWith('#explorer-upload') || hash === '#rivers-brahmani';
   const page = review?3:analytics?4:evidence?5:rivers?2:explorer?1:0;
   useEffect(() => {
     const route = () => setHash(location.hash);
@@ -66,15 +66,15 @@ function App() {
         <option value="All districts">Jaintia Hills, Meghalaya</option>{districts.map(name => <option key={name}>{name}</option>)}
       </select></label>
       <label className="control search"><Search size={17}/><input aria-label="Filter district or tile" placeholder="Find a district or tile" value={query} onChange={e => setQuery(e.target.value)}/></label></>}
-      <a className="workspace studio-shortcut" href="#explorer-studio">Open investigation studio <span aria-hidden="true">↗</span></a><span className="source">{data ? 'Sources indexed' : 'Local receipts unavailable'}</span>
-      <a className="method" onClick={event=>{if(hash.startsWith("#explorer-studio")){event.preventDefault();const details=document.querySelector<HTMLDetailsElement>(".source-details");if(details){details.open=true;details.scrollIntoView();details.querySelector("summary")?.focus();}return;}if(analytics||evidence||exposure)return;if(rivers||review){event.preventDefault();const details=document.querySelector<HTMLDetailsElement>(review?"#review-methodology":"#river-methodology");if(details){details.open=true;details.scrollIntoView();details.querySelector("summary")?.focus();}}}} href={analytics||evidence||exposure?"#evidence":explorer?"#explorer-methodology":rivers?"#river-methodology":review?"#review-methodology":"#methodology"}><CircleHelp size={16}/> Methodology</a><span className="badge neutral">Research preview</span>
+      <a className="workspace studio-shortcut" href="#explorer-upload">Analyse your imagery <span aria-hidden="true">↗</span></a><span className="source">{data ? 'Sources indexed' : 'Local receipts unavailable'}</span>
+      <a className="method" onClick={event=>{if(hash.startsWith("#explorer-upload")){event.preventDefault();const details=document.querySelector<HTMLDetailsElement>(".upload-advanced");if(details){details.open=true;details.scrollIntoView();details.querySelector("summary")?.focus();}return;}if(hash.startsWith("#explorer-studio")){event.preventDefault();const details=document.querySelector<HTMLDetailsElement>(".source-details");if(details){details.open=true;details.scrollIntoView();details.querySelector("summary")?.focus();}return;}if(analytics||evidence||exposure)return;if(rivers||review){event.preventDefault();const details=document.querySelector<HTMLDetailsElement>(review?"#review-methodology":"#river-methodology");if(details){details.open=true;details.scrollIntoView();details.querySelector("summary")?.focus();}}}} href={analytics||evidence||exposure?"#evidence":explorer?"#explorer-methodology":rivers?"#river-methodology":review?"#review-methodology":"#methodology"}><CircleHelp size={16}/> Methodology</a><span className="badge neutral">Research preview</span>
     </header>
     <nav className={'rail'+(drawer ? ' expanded' : '')} aria-label="Workspace">
       {nav.map(([name, Icon], index) =>
         <a key={name} href={["#overview","#explorer","#rivers","#review","#analytics","#evidence"][index]} aria-current={index===page?"page":undefined} title={name}><Icon size={20}/><span>{name}</span></a>)}
       <button className="nav-menu" onClick={() => setDrawer(!drawer)} aria-label="Toggle navigation" aria-expanded={drawer}><Menu size={19}/></button>
     </nav>
-    <main tabIndex={-1} id={["overview","explorer","rivers","review","analytics","evidence"][page]}>{analytics ? <Analytics/> : evidence ? <Evidence/> : exposure ? <RiverExposure/> : explorer ? <Explorer key={hash} hash={hash}/> : rivers ? <River key={hash} pilotView={hash==="#rivers-leshka"} brahmaniView={hash==="#rivers-brahmani"}/> : review ? <PlanetReview/> : !meghalaya ? <IndiaDiscovery/> : <>
+    <main tabIndex={-1} id={["overview","explorer","rivers","review","analytics","evidence"][page]}>{analytics ? <Analytics/> : evidence ? <Evidence/> : exposure ? <RiverExposure/> : explorer ? <Explorer key={hash} hash={hash}/> : rivers ? <River key={hash} pilotView={hash==="#rivers-leshka"} brahmaniView={hash==="#rivers-brahmani"}/> : review ? <PlanetReview/> : !meghalaya ? <><section className="upload-entry"><div><small>YOUR SATELLITE OBSERVATIONS</small><h2>Bring your own imagery</h2><p>Preview one image, compare two dates, or inspect compatible multi-sensor inputs privately.</p></div><a href="#explorer-upload">Analyse Your Own Imagery ↗</a></section><IndiaDiscovery/></> : <>
       <div className="toolbar"><Grid2X2 size={18}/><b>Overview</b><ScopeSwitch scope="meghalaya"/>
         <label className="season"><select aria-label="Inventory window" value={season} onChange={e => setSeason(e.target.value)}>
           <option value="2023-24">Nov 2023 — Mar 2024</option><option value="2024-25">Nov 2024 — Mar 2025</option>

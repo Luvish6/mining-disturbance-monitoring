@@ -115,15 +115,19 @@ def handler(dist, files, authority, experimental=None):
         def do_POST(self):
             if self.headers.get('Host')!=authority or self.headers.get('Sec-Fetch-Site')!='same-origin' or self.headers.get('Origin') not in (None,'http://'+authority):
                 self.send_error(403);return
-            if self.path not in ('/__studio__/inspect','/__studio__/export') or self.headers.get('Transfer-Encoding'):
+            if self.path not in ('/__studio__/inspect','/__studio__/export','/__studio__/image-preview','/__studio__/image-pair','/__studio__/image-result','/__studio__/image-forget','/__studio__/locate') or self.headers.get('Transfer-Encoding'):
                 self.send_error(404);return
             try:
                 size=int(self.headers.get('Content-Length','0'))
-                if not 0<size<=(8_000_000 if self.path.endswith('inspect') else 65536):self.send_error(413);return
+                if not 0<size<=(8_000_000 if self.path in ('/__studio__/inspect','/__studio__/image-preview','/__studio__/image-pair') else 65536):self.send_error(413);return
                 self.connection.settimeout(20);raw=self.rfile.read(size)
                 if len(raw)!=size:raise ValueError('Truncated upload')
                 from scripts.investigation_portal import studio_post
-                result=studio_post(Path(__file__).resolve().parents[1],self.path,raw,self.headers.get('X-Private-Rights')=='confirmed')
+                if self.path in ('/__studio__/inspect','/__studio__/export'):
+                    result=studio_post(Path(__file__).resolve().parents[1],self.path,raw,self.headers.get('X-Private-Rights')=='confirmed')
+                else:
+                    from scripts.imagery_upload import image_post
+                    result=image_post(Path(__file__).resolve().parents[1],self.path,raw,self.headers.get('X-Private-Rights')=='confirmed',self.headers.get('Content-Type',''))
                 payload=json.dumps(result,allow_nan=False).encode()
             except (OSError,ValueError,KeyError,TypeError,StopIteration,rasterio.errors.RasterioError) as e:
                 payload=json.dumps(dict(error=str(e) if isinstance(e,ValueError) else 'Required local data unavailable or incompatible')).encode();self.send_response(422)
